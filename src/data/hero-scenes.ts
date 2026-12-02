@@ -65,5 +65,5 @@ export const heroScenes = [
   },
 ] as const;
 
-export const heroSceneDuration = 12_000;
-export const heroFadeDuration = 1_800;
+export const heroSceneDuration = 10_000;
+export const heroFadeDuration = 1_500;

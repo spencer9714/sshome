@@ -52,15 +52,15 @@
   body:has(.home-hero) .mobile-menu nav :focus-visible { outline-color: var(--color-ink); }
   .home-hero { position: relative; isolation: isolate; display: flex; align-items: end; height: 100svh; min-height: 700px; max-height: 1100px; color: white; background: #303b2c; }
   .hero-image-frame, .hero-shade { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-  .hero-scene { position: absolute; inset: 0; opacity: 0; z-index: 0; transition: opacity 1.8s ease; }
+  .hero-scene { position: absolute; inset: 0; opacity: 0; z-index: 0; transition: opacity 1.5s ease; }
   .hero-scene.is-active { opacity: 1; z-index: 2; }
   .hero-scene.is-outgoing { opacity: 1; z-index: 1; }
-  .hero-scene[data-motion="push"] { --scene-to-x: -.4%; --scene-to-y: -.2%; --scene-to-scale: 1.055; }
-  .hero-scene[data-motion="right"] { --scene-from-scale: 1.105; --scene-to-scale: 1.105; --scene-from-x: -2.5%; --scene-to-x: 2.5%; }
-  .hero-scene[data-motion="left"] { --scene-from-scale: 1.13; --scene-to-scale: 1.13; --scene-from-x: 2.6%; --scene-to-x: -2.6%; }
-  .hero-scene[data-motion="rise"] { --scene-from-scale: 1.09; --scene-to-scale: 1.09; --scene-from-x: .3%; --scene-to-x: -.5%; --scene-from-y: 1.8%; --scene-to-y: -1.8%; }
+  .hero-scene[data-motion="push"] { --scene-from-scale: 1.02; --scene-to-scale: 1.20; --scene-from-x: .8%; --scene-to-x: -1.2%; --scene-from-y: .4%; --scene-to-y: -.6%; }
+  .hero-scene[data-motion="right"] { --scene-from-scale: 1.30; --scene-to-scale: 1.30; --scene-from-x: -8%; --scene-to-x: 8%; }
+  .hero-scene[data-motion="left"] { --scene-from-scale: 1.30; --scene-to-scale: 1.30; --scene-from-x: 8%; --scene-to-x: -8%; }
+  .hero-scene[data-motion="rise"] { --scene-from-scale: 1.23; --scene-to-scale: 1.23; --scene-from-x: 1%; --scene-to-x: -1.5%; --scene-from-y: 4.5%; --scene-to-y: -4.5%; }
   .hero-photo { object-fit: cover; object-position: var(--scene-position); transform-origin: var(--scene-origin); }
-  .hero-scene[data-animating="true"] .hero-photo { animation: hero-scene-travel 14s linear both; will-change: transform; }
+  .hero-scene[data-animating="true"] .hero-photo { animation: hero-scene-travel 11.5s linear both; will-change: transform; }
   .home-hero[data-playing="false"] .hero-photo, .home-hero:has(.hero-motion-toggle:checked) .hero-photo { animation-play-state: paused; }
   .hero-shade { background: linear-gradient(90deg, #101a1580, transparent 70%), linear-gradient(180deg, #101a15a6 0%, transparent 28%), linear-gradient(0deg, #0f1a16c9 0%, #0f1a1638 45%, transparent 70%); }
   .hero-copy { width: 100%; padding: 180px clamp(32px, 6vw, 100px) 130px; }
@@ -238,10 +238,10 @@
   .hero-copy .eyebrow { font-size: 10px; letter-spacing: .13em; }
   .hero-description { max-width: 280px; font-size: 13px; margin-top: 23px; }
   .hero-photo { object-position: var(--scene-mobile-position); }
-  .hero-scene[data-motion="push"] { --scene-to-x: -.2%; --scene-to-scale: 1.035; }
-  .hero-scene[data-motion="right"] { --scene-from-scale: 1.07; --scene-to-scale: 1.07; --scene-from-x: -1.7%; --scene-to-x: 1.7%; }
-  .hero-scene[data-motion="left"] { --scene-from-scale: 1.08; --scene-to-scale: 1.08; --scene-from-x: 1.8%; --scene-to-x: -1.8%; }
-  .hero-scene[data-motion="rise"] { --scene-from-scale: 1.06; --scene-to-scale: 1.06; --scene-from-x: 0%; --scene-to-x: 0%; --scene-from-y: 1.2%; --scene-to-y: -1.2%; }
+  .hero-scene[data-motion="push"] { --scene-from-scale: 1.015; --scene-to-scale: 1.175; --scene-from-x: .2%; --scene-to-x: -1%; --scene-from-y: 0%; --scene-to-y: -.5%; }
+  .hero-scene[data-motion="right"] { --scene-from-scale: 1.26; --scene-to-scale: 1.26; --scene-from-x: -6.5%; --scene-to-x: 6.5%; }
+  .hero-scene[data-motion="left"] { --scene-from-scale: 1.26; --scene-to-scale: 1.26; --scene-from-x: 6.5%; --scene-to-x: -6.5%; }
+  .hero-scene[data-motion="rise"] { --scene-from-scale: 1.20; --scene-to-scale: 1.20; --scene-from-x: .5%; --scene-to-x: -.5%; --scene-from-y: 4%; --scene-to-y: -4%; }
   .hero-shade { background: linear-gradient(90deg, #101a1580, transparent 70%), linear-gradient(180deg, #101a158c, transparent 25%), linear-gradient(0deg, #101a15e0, #101a153d 50%, transparent 72%); }
   .hero-footer { inset-inline: 24px; gap: 15px; padding-block: 22px; font-size: 10px; letter-spacing: .02em; }
   .hero-footer-actions { gap: 0; }

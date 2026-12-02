@@ -27,6 +27,7 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
   const [active, setActive] = useState(0);
   const [outgoing, setOutgoing] = useState<number | null>(null);
   const [requested, setRequested] = useState<number | null>(null);
+  const [announcement, setAnnouncement] = useState<number | null>(null);
   const [ready, setReady] = useState<number[]>([]);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
@@ -37,8 +38,10 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
   const next = (active + 1) % heroScenes.length;
   const playing = !paused && !reducedMotion && pageVisible && inView;
   const scene = heroScenes[active];
+  const announcedScene = announcement === null ? null : heroScenes[announcement];
 
   const activate = useCallback((index: number) => {
+    setAnnouncement(requestedRef.current === index ? index : null);
     requestedRef.current = null;
     setRequested(null);
     if (activeRef.current === index) return;
@@ -56,10 +59,9 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
   }, [activate]);
 
   function choose(index: number) {
-    setPaused(true);
+    requestedRef.current = index;
     if (ready.includes(index)) activate(index);
     else {
-      requestedRef.current = index;
       setRequested(index);
     }
   }
@@ -74,7 +76,7 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
 
   const nextReady = ready.includes(next);
   useEffect(() => {
-    if (!playing || !nextReady) return;
+    if (!playing || !nextReady || requested !== null) return;
     const started = performance.now();
     const timer = window.setTimeout(() => activate(next), rotation.current.remaining);
     return () => {
@@ -83,7 +85,7 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
         rotation.current.remaining = Math.max(0, rotation.current.remaining - (performance.now() - started));
       }
     };
-  }, [active, activate, next, nextReady, playing]);
+  }, [active, activate, next, nextReady, playing, requested]);
 
   useEffect(() => {
     if (outgoing === null) return;
@@ -99,7 +101,7 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
           || (ready.includes(active) && !reducedMotion && inView && pageVisible && index === next);
         const ratio = photo.width / photo.height;
         return <div key={photo.id} hidden={!mounted} aria-hidden={index !== active} className={`hero-scene${index === active ? ' is-active' : ''}${index === outgoing ? ' is-outgoing' : ''}`} data-scene={photo.id} data-motion={photo.motion} data-animating={index === active || index === outgoing} style={{ '--scene-position': photo.position, '--scene-mobile-position': photo.mobilePosition, '--scene-origin': photo.origin } as CSSProperties}>
-          <Image src={photo.src} alt={photo.alt[language]} fill priority={index === 0} loading={index === 0 ? undefined : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} quality={90} sizes={`(max-width: 767px) max(100vw, clamp(${Math.ceil(620 * ratio * 1.08)}px, ${108 * ratio}svh, ${Math.ceil(980 * ratio * 1.08)}px)), max(100vw, clamp(${Math.ceil(700 * ratio * 1.13)}px, ${113 * ratio}svh, ${Math.ceil(1100 * ratio * 1.13)}px))`} className="hero-photo" onLoad={event => loaded(index, event.currentTarget)} onError={() => {
+          <Image src={photo.src} alt={photo.alt[language]} fill priority={index === 0} loading={index === 0 ? undefined : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} quality={90} sizes={`(max-width: 767px) max(100vw, clamp(${Math.ceil(620 * ratio * 1.26)}px, ${126 * ratio}svh, ${Math.ceil(980 * ratio * 1.26)}px)), max(100vw, clamp(${Math.ceil(700 * ratio * 1.30)}px, ${130 * ratio}svh, ${Math.ceil(1100 * ratio * 1.30)}px))`} className="hero-photo" onLoad={event => loaded(index, event.currentTarget)} onError={() => {
             if (requestedRef.current === index) { requestedRef.current = null; setRequested(null); }
           }} />
         </div>;
@@ -123,6 +125,6 @@ export function CinematicHero({ children, language }: { children: ReactNode; lan
         </div>
       </div>
     </div>
-    <p className="sr-only" role="status" aria-live={paused ? 'polite' : 'off'} aria-atomic="true">{zh ? `第 ${active + 1} 張，共 ${heroScenes.length} 張：` : `Photo ${active + 1} of ${heroScenes.length}: `}{scene.alt[language]}</p>
+    <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcedScene && announcement !== null ? `${zh ? `第 ${announcement + 1} 張，共 ${heroScenes.length} 張：` : `Photo ${announcement + 1} of ${heroScenes.length}: `}${announcedScene.alt[language]}` : ''}</p>
   </section>;
 }

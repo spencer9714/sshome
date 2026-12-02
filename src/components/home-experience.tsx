@@ -91,8 +91,8 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     <section id="together" className="together-section section-space">
       <div className="editorial-shell together-grid">
         <div className="together-pictures">
-          <div className="together-picture"><Image src="/stays/desert-retreat/pool-baja-shelf-hq.jpg" alt={zh ? 'Sage House 的泳池與住宅' : 'The pool and home at The Sage House'} fill sizes="(min-width: 768px) 30vw, 60vw" /></div>
-          <div className="together-picture"><Image src="/stays/sand-house/putting-green-2.jpg" alt={zh ? '隔壁 Sand House 的推桿果嶺' : 'The putting green at The Sand House next door'} fill sizes="(min-width: 768px) 20vw, 40vw" /></div>
+          <figure className="together-picture"><Image src="/stays/desert-retreat/dining-hq.jpg" alt={zh ? 'Sage House 的木質餐桌與環繞座椅，窗邊灑入自然光' : 'A wood dining table and chairs in natural light at The Sage House'} fill quality={90} sizes="(min-width: 768px) 44vw, 85vw" /><figcaption className="together-photo-caption">{zh ? 'Sage・室內餐桌' : 'Sage · Dining room'}</figcaption></figure>
+          <figure className="together-picture"><Image src="/stays/sand-house/outdoor-dining.jpg" alt={zh ? 'Sand House 戶外餐桌上的餐盤、酒杯與綠色植栽' : 'Plates, wine glasses, and greenery on the outdoor dining table at The Sand House'} fill quality={90} sizes="(min-width: 768px) 44vw, 85vw" /><figcaption className="together-photo-caption">{zh ? 'Sand・戶外餐桌' : 'Sand · Outdoor dining'}</figcaption></figure>
         </div>
         <div className="together-copy">
           <p className="eyebrow">{zh ? 'SAGE ＋ SAND・相鄰兩棟' : 'Sage + Sand · Better together'}</p>

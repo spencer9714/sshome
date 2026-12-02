@@ -117,6 +117,7 @@
   .together-pictures { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
   .together-picture { position: relative; aspect-ratio: 3/4; overflow: hidden; }
   .together-picture img { object-fit: cover; }
+  .together-photo-caption { position: absolute; inset-inline: 0; bottom: 0; padding: 42px 16px 16px; background: linear-gradient(transparent, #18221ee0); color: white; font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: .025em; }
   .together-copy > p:not(.eyebrow) { margin-top: 25px; color: #faf9f6c9; line-height: 1.85; }
   .together-copy h2 { margin-top: 20px; }
   .together-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-block: 30px; padding-block: 23px; border-block: 1px solid #ffffff30; }

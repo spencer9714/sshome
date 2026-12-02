@@ -43,6 +43,8 @@ export type Stay = {
   goodToKnow: string[];
   faqs: Faq[];
   heroPhoto?: string;
+  heroPosition?: string;
+  heroSupportingPhotos?: [string, string];
   photos: Photo[];
 };
 
@@ -77,7 +79,9 @@ const familyRating = {
 export const stays: Stay[] = [
   {
     slug: 'desert-retreat-pool-hot-tub-visalia',
-    heroPhoto: '/stays/desert-retreat/pool-baja-shelf-hq.jpg',
+    heroPhoto: '/stays/desert-retreat/living-room-3-hq.jpg',
+    heroPosition: '50% 52%',
+    heroSupportingPhotos: ['/stays/desert-retreat/pool-baja-shelf-hq.jpg', '/stays/desert-retreat/dining-hq.jpg'],
     name: 'The Sage House',
     airbnbId: trackingConfig.listings.desert.id,
     airbnbTitle: 'The Sage House | Pool, hot tub, firepit, BBQ, EV',
@@ -229,7 +233,9 @@ export const stays: Stay[] = [
   },
   {
     slug: 'sand-house-pool-putting-green-visalia',
-    heroPhoto: '/stays/sand-house/putting-green-2.jpg',
+    heroPhoto: '/stays/sand-house/living-room-1.jpg',
+    heroPosition: '32% 50%',
+    heroSupportingPhotos: ['/stays/sand-house/pool-sun-loungers.jpg', '/stays/sand-house/bedroom-woven-3.jpg'],
     name: 'The Sand House',
     airbnbId: trackingConfig.listings.sand.id,
     airbnbTitle: 'The Sand House | Pool, hot tub, mini golf',

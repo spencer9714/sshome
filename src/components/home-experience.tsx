@@ -38,6 +38,7 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     <section className="home-hero" aria-labelledby="home-title">
       <div className="hero-image-frame">
         {/* Account for the full landscape image behind a tall crop, especially on phones. */}
+        {/* Keep this wide living-room view distinct from the front-on Sage cover. */}
         <Image src="/stays/desert-retreat/living-room-1-hq.jpg" alt={zh ? 'Sage House 的綠色絨布沙發、木質休閒椅與灑入客廳的自然光' : 'Green velvet, warm wood, and natural light in the living room at The Sage House'} fill priority quality={90} sizes="(max-width: 767px) max(100vw, clamp(930px, 150svh, 1470px)), max(100vw, clamp(1050px, 150svh, 1650px))" className="hero-photo" />
       </div>
       <div className="hero-shade" aria-hidden="true" />
@@ -69,7 +70,7 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
         {stays.map((stay, index) => <article key={stay.slug} className="house-theme residence-card" data-house={getHouseIdentity(stay.slug)?.key}>
           <div className="residence-photography">
             <Link href={homePath(stay)} className="residence-image" aria-label={zh ? `探索 ${stay.name}` : `Explore ${stay.name}`}>
-              <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill quality={stay.slug.startsWith('desert-') ? 90 : 75} sizes="(min-width: 1024px) 55vw, (min-width: 768px) 60vw, 125vw" />
+              <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill quality={stay.heroPhoto ? 90 : 75} sizes="(min-width: 1024px) 55vw, (min-width: 768px) 60vw, 125vw" style={{ objectPosition: stay.heroPosition }} />
             </Link>
           </div>
           <div className="residence-copy">
@@ -90,8 +91,8 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     <section id="together" className="together-section section-space">
       <div className="editorial-shell together-grid">
         <div className="together-pictures">
-          <div className="together-picture"><Image src={getHeroPhoto(stays[0]).src} alt={zh ? 'Sage House 的泳池與住宅' : 'The pool and home at The Sage House'} fill sizes="(min-width: 768px) 30vw, 60vw" /></div>
-          <div className="together-picture"><Image src={getHeroPhoto(stays[1]).src} alt={zh ? '隔壁 Sand House 的推桿果嶺' : 'The putting green at The Sand House next door'} fill sizes="(min-width: 768px) 20vw, 40vw" /></div>
+          <div className="together-picture"><Image src="/stays/desert-retreat/pool-baja-shelf-hq.jpg" alt={zh ? 'Sage House 的泳池與住宅' : 'The pool and home at The Sage House'} fill sizes="(min-width: 768px) 30vw, 60vw" /></div>
+          <div className="together-picture"><Image src="/stays/sand-house/putting-green-2.jpg" alt={zh ? '隔壁 Sand House 的推桿果嶺' : 'The putting green at The Sand House next door'} fill sizes="(min-width: 768px) 20vw, 40vw" /></div>
         </div>
         <div className="together-copy">
           <p className="eyebrow">{zh ? 'SAGE ＋ SAND・相鄰兩棟' : 'Sage + Sand · Better together'}</p>

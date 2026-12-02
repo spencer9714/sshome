@@ -24,8 +24,8 @@ export function StayHero({ stay, language = 'en' }: { stay: Stay; language?: 'en
         <p className="house-story-copy">{identity.story[language]}</p>
       </> : <p>{description}</p>}</div>
     <div className="stay-hero-grid">
-      <div className="stay-hero-lead"><Image src={lead.src} alt={lead.alt} fill priority sizes="(min-width: 1280px) 800px, (min-width: 768px) 65vw, 100vw" /><a href="#photo-tour" className="gallery-trigger">{zh ? `依空間瀏覽 ${stay.photos.length} 張照片` : `Explore all ${stay.photos.length} photos`}</a></div>
-      {supporting.map(photo => <figure key={photo.src} className="stay-hero-detail"><Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 35vw, 50vw" />{identity && photo.src === inside?.src && <figcaption className="house-photo-caption">{identity.caption[language]}</figcaption>}</figure>)}
+      <div className="stay-hero-lead"><Image src={lead.src} alt={lead.alt} fill priority quality={stay.slug.startsWith('desert-') ? 90 : 75} sizes="(min-width: 1280px) 1000px, (min-width: 768px) 90vw, 100vw" /><a href="#photo-tour" className="gallery-trigger">{zh ? `依空間瀏覽 ${stay.photos.length} 張照片` : `Explore all ${stay.photos.length} photos`}</a></div>
+      {supporting.map(photo => <figure key={photo.src} className="stay-hero-detail"><Image src={photo.src} alt={photo.alt} fill quality={stay.slug.startsWith('desert-') ? 90 : 75} sizes="(min-width: 768px) 35vw, 50vw" />{identity && photo.src === inside?.src && <figcaption className="sr-only">{identity.caption[language]}</figcaption>}</figure>)}
     </div>
   </div>;
 }

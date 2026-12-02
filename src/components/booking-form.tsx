@@ -33,7 +33,7 @@ export function BookingForm({ stay, language = 'en' }: { stay: Stay; language?: 
   return (
     <form action={airbnbUrl(stay)} method="get" data-booking-placement="date-form" className="space-y-3">
       <div className="grid grid-cols-2 gap-3">
-        <label className="block text-xs font-medium">
+        <label className="block text-sm font-medium">
           {zh ? '入住日期' : 'Check-in'}
           <input type="date" name="check_in" required min={today || undefined} value={checkIn}
             onChange={(event) => {
@@ -42,13 +42,13 @@ export function BookingForm({ stay, language = 'en' }: { stay: Stay; language?: 
               if (value && checkOut && checkOut <= value) setCheckOut('');
             }} className={fieldClass} />
         </label>
-        <label className="block text-xs font-medium">
+        <label className="block text-sm font-medium">
           {zh ? '退房日期' : 'Checkout'}
           <input type="date" name="check_out" required min={checkIn ? nextDay(checkIn) : today || undefined}
             value={checkOut} onChange={(event) => setCheckOut(event.target.value)} className={fieldClass} />
         </label>
       </div>
-      <label className="block text-xs font-medium">
+      <label className="block text-sm font-medium">
         {zh ? '成人（13歲以上）' : 'Adults (13+)'}
         <select name="adults" value={adults} onChange={(event) => {
           const value = Number(event.target.value);
@@ -62,7 +62,7 @@ export function BookingForm({ stay, language = 'en' }: { stay: Stay; language?: 
           ))}
         </select>
       </label>
-      <label className="block text-xs font-medium">
+      <label className="block text-sm font-medium">
         {zh ? '兒童（2～12歲）' : 'Children (2–12)'}
         <select name="children" value={children} onChange={(event) => setChildren(Number(event.target.value))} className={fieldClass}>
           {Array.from({ length: stay.guests - adults + 1 }, (_, count) => <option key={count} value={count}>{zh ? `${count} 位兒童` : `${count} ${count === 1 ? 'child' : 'children'}`}</option>)}

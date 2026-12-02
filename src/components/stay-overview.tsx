@@ -4,9 +4,10 @@ import { BookingForm } from '@/components/booking-form';
 export function StayOverview({ stay, language = 'en' }: { stay: Stay; language?: 'en' | 'zh-Hant' }) {
   const zh = language === 'zh-Hant';
   const pool = !stay.slug.startsWith('luxury-');
+  const sand = stay.slug.startsWith('sand-');
   const facts = zh
-    ? [`${stay.bedrooms} 間臥室`, `最多 ${stay.guests} 人（含加床）`, pool ? '私人泳池・不加熱' : '撞球桌與閣樓遊戲', '私人熱水池', '完整廚房']
-    : [`${stay.bedrooms} bedrooms`, `Up to ${stay.guests} guests, including extra beds`, pool ? 'Private unheated pool' : 'Pool table & loft games', 'Private hot tub', 'Full kitchen'];
+    ? [pool ? '私人泳池・不加熱' : '撞球桌與閣樓遊戲', '私人熱水池', '完整廚房', pool ? sand ? '推桿果嶺' : '戶外火坑' : 'Wi-Fi']
+    : [pool ? 'Private unheated pool' : 'Pool table & loft games', 'Private hot tub', 'Full kitchen', pool ? sand ? 'Putting green' : 'Fire pit' : 'Wi-Fi'];
   const links = [
     ['photo-tour', zh ? '照片' : 'Photos'],
     ['sleeping', zh ? '床位' : 'Sleeping'],

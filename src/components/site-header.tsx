@@ -20,22 +20,25 @@ export function SiteHeader({ language = 'en' }: { language?: 'en' | 'zh-Hant' })
   return (
     <header lang={language} className="site-header">
       <div className="header-inner">
+        <nav aria-label={zh ? '住宿導覽' : 'The collection'} className="header-nav header-left">
+          <MobileNavigation language={language} />
+          {navigation.slice(0, 2).map(link => <Link key={link.href} href={link.href} className="hidden lg:block">{link.label}</Link>)}
+        </nav>
         <Link href={zh ? '/zh-tw' : '/'} className="wordmark" aria-label={zh ? 'SSHOME 首頁' : 'SSHOME home'}>
           SSHOME<span className="brand-subtitle">{zh ? '加州・VISALIA' : 'Private stays · California'}</span>
         </Link>
-        <nav aria-label={zh ? '主要導覽' : 'Main'} className="header-nav">
-          {navigation.map((link) => (
+        <nav aria-label={zh ? '旅行與訂房' : 'Travel and reservations'} className="header-nav header-right">
+          {navigation.slice(2).map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="hidden py-2 md:block"
+              className="hidden py-2 xl:block"
             >
               {link.label}
             </Link>
           ))}
-          <MobileNavigation language={language} />
           <LanguageSwitch language={language} />
-          <Link href={zh ? '/zh-tw#homes' : '/#homes'} className="header-reserve">{zh ? '選擇住宿' : 'Find a stay'}</Link>
+          <Link href={zh ? '/zh-tw#homes' : '/#homes'} className="header-reserve"><span className="hidden sm:inline">{zh ? '選擇住宿' : 'Find a stay'}</span><span className="sm:hidden">{zh ? '訂房' : 'Stay'}</span></Link>
         </nav>
       </div>
     </header>

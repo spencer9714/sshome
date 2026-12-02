@@ -43,30 +43,27 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     <JsonLd data={faqSchema(faqs)} />
     <section className="home-hero">
       <div className="hero-copy">
-        <p className="eyebrow">{zh ? '加州 VISALIA・整棟度假住宿' : 'Private stays · Visalia, California'}</p>
-        <h1 className="hero-heading">{zh ? <>把日子，<em>留給喜歡的事。</em></> : <>Somewhere<em>to slow down.</em></>}</h1>
-        <p className="hero-description">{zh ? '白天走進 Sequoia 與 Kings Canyon，傍晚回到自己的度假時光。三間風格各異的整棟住宿，等你入住。' : 'Three private Visalia homes for Sequoia & Kings Canyon adventures—and the afternoons in between.'}</p>
+        <p className="eyebrow">{zh ? '加州 VISALIA・私人度假住宿' : 'A private collection · Visalia, California'}</p>
+        <h1 className="hero-heading">{zh ? <>把假期，<em>過成喜歡的樣子。</em></> : <>A slower kind <em>of California.</em></>}</h1>
+        <p className="hero-description">{zh ? '三間各有個性的整棟住宿。為 Sequoia 與 Kings Canyon 而來，也為一起度過的時光停留。' : 'Three distinctive homes. A gateway to Sequoia & Kings Canyon. And a little more time for the people you came with.'}</p>
         <div className="hero-actions">
-          <Link href="#homes" className="button-primary">{zh ? '尋找你的度假屋' : 'Find your stay'}</Link>
-          <Link href="#together" className="text-link">{zh ? '一起旅行，住在隔壁' : 'Stay next door'}</Link>
+          <Link href="#homes" className="text-link">{zh ? '探索私人度假系列' : 'Discover the collection'}</Link>
         </div>
       </div>
       <figure className="hero-visual">
         <div className="hero-image-frame">
-          <Image src="/stays/desert-retreat/living-room-3-hq.jpg" alt={zh ? 'Sage House 的綠色沙發、畫作與天然石紋茶几' : 'The Sage House living room with a green sofa, gallery wall, and stone coffee table'} fill priority quality={90} sizes="(min-width: 1536px) 975px, (min-width: 1286px) 63vw, (min-width: 1024px) 810px, 100vw" className="hero-photo" />
+          <Image src="/stays/desert-retreat/pool-baja-shelf-hq.jpg" alt={zh ? 'Sage House 的私人泳池、池內躺椅與陽光下的住宅' : 'The Sage House private pool, in-water loungers, and sunlit home in Visalia'} fill priority quality={90} sizes="(min-width: 1920px) 1920px, 100vw" className="hero-photo" />
         </div>
         <figcaption className="hero-caption">
-          <span>{zh ? '空間一隅' : 'In the details'}</span>
+          <span>{zh ? '泳池畔的午後' : 'The afternoon is yours'}</span>
           <Link href={homePath(stays[0])} className="hero-house-link"><span className="house-theme" data-house="sage"><span className="house-color-swatch" aria-hidden="true" /></span>The Sage House</Link>
         </figcaption>
       </figure>
     </section>
 
-    <div className="editorial-shell arrival-strip">
-      <p>{zh ? '三間整棟住宿' : 'Three distinctive homes'}</p>
-      <p>{zh ? '每間最多 14 人' : 'Up to 14 guests per home'}</p>
-      <Link href="#together">{zh ? '相鄰兩棟・合計最多 28 人' : 'Two homes next door. Room for up to 28.'}</Link>
-    </div>
+    <nav className="editorial-shell arrival-strip" aria-label={zh ? '選擇你的度假屋' : 'Choose your home'}>
+      {stays.map(stay => <Link href={homePath(stay)} key={stay.slug}><HouseColorMark slug={stay.slug} language={language} /><span className="arrival-house-name">{stay.name}</span><span className="arrival-house-facts">{zh ? `${stay.bedrooms} 間臥室・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · Up to ${stay.guests} guests`}</span></Link>)}
+    </nav>
 
     <section className="editorial-shell section-space intro-grid">
       <p className="eyebrow">{zh ? '三間住宿，三種色彩個性' : 'The collection, in color'}</p>
@@ -86,17 +83,24 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
       </div>
       <div className="residences-grid">
         {stays.map((stay, index) => <article key={stay.slug} className="house-theme residence-card" data-house={getHouseIdentity(stay.slug)?.key}>
-          <Link href={homePath(stay)} className="residence-image" aria-label={zh ? `探索 ${stay.name}` : `Explore ${stay.name}`}>
-            <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill sizes="(min-width: 768px) 32vw, 100vw" />
-            <span className="residence-category">{character[index].label}</span>
-          </Link>
-          <h3 className="residence-title"><Link href={homePath(stay)}>{stay.name}</Link></h3>
-          <HouseColorMark slug={stay.slug} language={language} />
-          <p className="residence-facts">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests`}</p>
-          <p className="residence-description">{character[index].description}</p>
-          <div className="residence-actions">
-            <Link href={homePath(stay)} className="text-link">{zh ? '探索這間住宿' : 'Explore the home'}</Link>
-            <a href={airbnbUrl(stay)} data-booking-placement={zh ? 'zh-home-card' : 'home-card'} data-airbnb-intent="availability" className="button-primary">{zh ? 'Airbnb 查日期' : 'Dates on Airbnb'}</a>
+          <div className="residence-photography">
+            <Link href={homePath(stay)} className="residence-image" aria-label={zh ? `探索 ${stay.name}` : `Explore ${stay.name}`}>
+              <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill quality={stay.slug.startsWith('desert-') ? 90 : 75} sizes="(min-width: 1024px) 60vw, 100vw" />
+            </Link>
+            <div className="residence-inset" aria-hidden="true">
+              <Image src={index === 2 ? '/stays/luxury-family-home/primary-bedroom-1.jpg' : getHouseIdentity(stay.slug)!.interiorPhoto} alt="" fill sizes="(min-width: 1024px) 220px, 120px" />
+            </div>
+          </div>
+          <div className="residence-copy">
+            <HouseColorMark slug={stay.slug} language={language} />
+            <h3 className="residence-title"><Link href={homePath(stay)}>{stay.name}</Link></h3>
+            <p className="residence-kicker">{character[index].label}</p>
+            <p className="residence-description">{character[index].description}</p>
+            <p className="residence-facts">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests`}</p>
+            <div className="residence-actions">
+              <Link href={homePath(stay)} className="text-link">{zh ? '探索這間住宿' : 'Explore the home'}</Link>
+              <a href={airbnbUrl(stay)} data-booking-placement={zh ? 'zh-home-card' : 'home-card'} data-airbnb-intent="availability" className="text-link">{zh ? 'Airbnb 查日期' : 'Dates on Airbnb'}</a>
+            </div>
           </div>
         </article>)}
       </div>
@@ -113,7 +117,7 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
           <p className="eyebrow">{zh ? 'SAGE ＋ SAND・相鄰兩棟' : 'Sage + Sand · Better together'}</p>
           <h2 className="display-title">{zh ? <>一起出發，<br /><em>就住在隔壁。</em></> : <>Your people.<br /><em>Your own two homes.</em></>}</h2>
           <p>{zh ? '大家住得近，也保有各自的空間。Sage 和 Sand 緊鄰彼此，同時訂下兩棟，後院連接門便能讓同行親友來往。兩間廚房、兩座私人泳池，讓一起旅行更從容。' : 'Close enough for coffee together. Enough space for a little quiet. Book Sage and Sand next door to each other, and a connecting backyard gate brings your group together—with two kitchens and two private pools to make yourselves at home.'}</p>
-          <dl className="together-stats">{[[zh ? '最多旅客' : 'Guests, up to', '28'], [zh ? '間臥室' : 'Bedrooms', '10'], [zh ? '間衛浴' : 'Bathrooms', '6']].map(([label, value]) => <div key={label}><dd>{value}</dd><dt>{label}</dt></div>)}</dl>
+          <dl className="together-stats">{[[zh ? '最多旅客' : 'Guests, up to', '28'], [zh ? '間臥室' : 'Bedrooms', '10'], [zh ? '間衛浴' : 'Bathrooms', '6']].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
           <Link href={path('/sequoia-group-lodging')} className="button-light">{zh ? '規劃兩棟住宿' : 'Plan a stay together'}</Link>
           <p className="together-note">{zh ? '兩棟須在 Airbnb 分別訂房，並先確認相同日期皆可入住。28 人包含氣墊床；泳池不加熱。禁止派對與活動。' : 'Book each home separately on Airbnb and confirm both are available for the same dates. Capacity includes air mattresses. Pools are unheated. No parties or events.'}</p>
         </div>

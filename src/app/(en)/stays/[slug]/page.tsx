@@ -77,21 +77,7 @@ export default async function StayPage({ params }: Props) {
 
         <div className="mt-12 grid gap-14 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-8">
-            <dl className="flex flex-wrap gap-x-8 gap-y-3 border-b border-line pb-6">
-              {[
-                ['Guests', stay.guests],
-                ['Bedrooms', stay.bedrooms],
-                ['Bedroom beds', stay.beds],
-                ['Baths', stay.baths],
-              ].map(([label, value]) => (
-                <div key={label} className="flex flex-col-reverse">
-                  <dt className="text-sm text-stone">{label}</dt>
-                  <dd className="font-display text-3xl">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <p className="mt-8 text-xl leading-relaxed">{stay.lead}</p><NeighboringStay stay={stay} />
+            <p className="text-xl leading-relaxed">{stay.lead}</p><NeighboringStay stay={stay} />
 
             <section className="mt-14">
               <h2 className="text-3xl">A few things to look forward to</h2>

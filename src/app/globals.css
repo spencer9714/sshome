@@ -2,10 +2,10 @@
 @import './luxury.css';
 
 @theme {
-  --color-bone: #faf9f6;
-  --color-sand: #efeee8;
-  --color-ink: #233730;
-  --color-dusk: #1d332c;
+  --color-bone: #fcfbf8;
+  --color-sand: #efede7;
+  --color-ink: #252d29;
+  --color-dusk: #252d29;
   --color-stone: #626a64;
   --color-line: #d9ddd6;
   --color-ember: #345448;

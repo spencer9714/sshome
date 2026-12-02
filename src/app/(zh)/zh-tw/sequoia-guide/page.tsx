@@ -31,7 +31,7 @@ const sightsZh = [
 ];
 
 export default function ChineseGuide() {
-  return <article lang="zh-Hant" className="mx-auto max-w-3xl px-4 py-16 leading-relaxed sm:px-6">
+  return <article lang="zh-Hant" className="journal-page mx-auto max-w-3xl px-4 py-16 leading-relaxed sm:px-6">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: guideTitle, description: guideDescription, inLanguage: 'zh-Hant', url: absoluteUrl('/zh-tw/sequoia-guide'), dateModified: pageUpdates['/zh-tw/sequoia-guide'], author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } }} />
     <JsonLd data={breadcrumbSchema([{ name: '中文首頁', path: '/zh-tw' }, { name: '自駕指南', path: '/zh-tw/sequoia-guide' }])} />
     <p className="text-sm text-ember">自駕旅遊指南</p><h1 className="mt-3 text-4xl">去紅杉國家公園，住哪裡、怎麼安排？</h1>

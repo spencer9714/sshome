@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PhotoTour } from '@/components/photo-tour';
+import { StayHero } from '@/components/stay-hero';
+import { NeighboringStay } from '@/components/neighboring-stay';
 import { BookingForm } from '@/components/booking-form';
 import { MobileStayBooking, StayOverview } from '@/components/stay-overview';
 import { NeighborhoodMap } from '@/components/neighborhood-map';
@@ -45,9 +47,6 @@ export default async function StayPage({ params }: Props) {
   if (!stay) notFound();
 
   const others = stays.filter((other) => other.slug !== stay.slug);
-  const lead = getHeroPhoto(stay);
-  const supporting = stay.photos.filter((photo) => photo.src !== lead.src);
-  const wideHero = Boolean(stay.heroPhoto);
 
   return (
     <>
@@ -61,7 +60,7 @@ export default async function StayPage({ params }: Props) {
         ])}
       />
 
-      <div className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-20">
+      <div className="stay-page editorial-shell pb-28 lg:pb-24">
         <nav aria-label="Breadcrumb" className="text-sm text-stone">
           <Link href="/#homes" className="hover:text-ember">
             Homes
@@ -69,21 +68,7 @@ export default async function StayPage({ params }: Props) {
           / <span className="text-ink">{stay.name}</span>
         </nav>
 
-        <h1 className="mt-4 text-4xl leading-tight sm:text-6xl">{stay.name}</h1>
-        <p className="mt-2 text-lg text-stone">Entire home in Visalia, California</p>
-
-        <div className={`mt-8 grid gap-2 overflow-hidden rounded-lg md:grid-rows-2 ${wideHero ? 'md:grid-cols-6' : 'md:grid-cols-4'}`}>
-          <div className={`relative aspect-[3/2] md:row-span-2 md:aspect-auto md:min-h-[30rem] ${wideHero ? 'md:col-span-4' : 'md:col-span-2'}`}>
-            <Image src={lead.src} alt={lead.alt} fill priority sizes={wideHero ? '(min-width: 1280px) 800px, (min-width: 768px) 66vw, 100vw' : '(min-width: 768px) 50vw, 100vw'} className="object-cover object-[50%_55%]" />
-          </div>
-          {supporting.slice(0, 4).map((photo) => (
-            <div key={photo.src} className="relative hidden md:block">
-              <Image src={photo.src} alt={photo.alt} fill sizes="25vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-
-        <a href="#photo-tour" className="mt-4 inline-block rounded-md border border-ink px-4 py-2 text-sm font-medium hover:bg-sand">View all {stay.photos.length} photos by room</a>
+        <StayHero stay={stay} />
 
         <StayOverview stay={stay} />
         <MobileStayBooking stay={stay} />
@@ -104,7 +89,7 @@ export default async function StayPage({ params }: Props) {
               ))}
             </dl>
 
-            <p className="mt-8 text-xl leading-relaxed">{stay.lead}</p>
+            <p className="mt-8 text-xl leading-relaxed">{stay.lead}</p><NeighboringStay stay={stay} />
 
             <section className="mt-14">
               <h2 className="text-3xl">A few things to look forward to</h2>
@@ -140,7 +125,7 @@ export default async function StayPage({ params }: Props) {
                 <h2 className="text-3xl">What guests say</h2>
                 <div className="mt-6 grid items-start gap-4 sm:grid-cols-2">
                   {stay.reviews.map((review) => (
-                    <ReviewCard key={review.text} review={review} />
+                    <ReviewCard key={review.text} review={review} compact />
                   ))}
                 </div>
                 <p className="mt-4 text-xs text-stone">
@@ -227,7 +212,7 @@ export default async function StayPage({ params }: Props) {
           </div>
 
           <aside className="hidden lg:col-span-4 lg:block">
-            <div id="book-desktop" className="sticky top-24 scroll-mt-24 rounded-lg border border-line bg-white p-6 shadow-sm">
+            <div id="book-desktop" className="booking-panel sticky top-28 scroll-mt-28">
               <p className="font-display text-2xl">Check your dates</p>
               {stay.rating && <p className="mb-5 mt-1 text-sm text-stone">★ {stay.rating.value} · {stay.rating.count} Airbnb reviews</p>}
               <BookingForm stay={stay} />
@@ -246,7 +231,7 @@ export default async function StayPage({ params }: Props) {
 
         {others.length > 0 && (
           <section className="mt-16">
-            <h2 className="text-3xl">Explore our other Visalia home</h2>
+            <h2 className="text-3xl">A different kind of escape</h2>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               {others.map((other) => (
                 <Link key={other.slug} href={stayPath(other)} className="group block">
@@ -268,9 +253,9 @@ export default async function StayPage({ params }: Props) {
         )}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-line bg-bone px-4 py-3 lg:hidden">
+      <div className="stay-mobile-bar">
         <p className="min-w-0 truncate text-sm font-medium">{stay.name}</p>
-        <a href="#book" className="shrink-0 rounded-md bg-ember px-4 py-2.5 text-sm font-medium text-white">
+        <a href="#book" className="button-primary shrink-0">
           Check dates on Airbnb
         </a>
       </div>

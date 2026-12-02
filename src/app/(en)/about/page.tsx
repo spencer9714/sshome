@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+  return <article className="journal-page mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
     <p className="text-sm font-medium text-ember">About SSHOME</p>
     <h1 className="mt-3 text-4xl sm:text-6xl">The best part? Everyone is here.</h1>
     <p className="mt-6 text-xl leading-relaxed">Some of the best vacation moments happen between the big plans: coffee before anyone else is up, a meal that turns into a long conversation, one more game before bed. Our three Visalia homes give you space for all of it, with Sequoia and Kings Canyon on the itinerary.</p>

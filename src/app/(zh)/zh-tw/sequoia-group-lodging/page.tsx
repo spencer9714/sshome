@@ -64,7 +64,7 @@ export default function ChineseGroupLodgingPage() {
       <JsonLd data={faqSchema(faqs)} />
       <JsonLd data={breadcrumbSchema([{ name: '中文首頁', path: '/zh-tw' }, { name: '團體住宿', path }])} />
 
-      <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
+      <article className="journal-page mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
         <p className="text-sm font-medium text-ember">團體住宿</p>
         <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">紅杉國家公園團體住宿：<span className="whitespace-nowrap">10～14 人</span>怎麼住？</h1>
         <p className="mt-6 text-xl leading-relaxed">

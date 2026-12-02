@@ -16,10 +16,10 @@ export function StayOverview({ stay, language = 'en' }: { stay: Stay; language?:
     ['book', zh ? '查日期' : 'Check dates'],
   ];
   return <>
-    <ul aria-label={zh ? '住宿重點' : 'At a glance'} className="mt-6 flex flex-wrap gap-2">
-      {facts.map(fact => <li key={fact} className="rounded-md bg-sand px-3 py-2 text-sm font-medium">{fact}</li>)}
+    <ul aria-label={zh ? '住宿重點' : 'At a glance'} className="stay-facts">
+      {facts.map(fact => <li key={fact}>{fact}</li>)}
     </ul>
-    <nav aria-label={zh ? '房源段落導覽' : 'On this page'} className="mt-5 flex flex-wrap gap-x-1 gap-y-1 border-y border-line py-2">
+    <nav aria-label={zh ? '房源段落導覽' : 'On this page'} className="stay-nav">
       {links.map(([id, label]) => <a key={id} href={`#${id}`} className={`rounded-md px-3 py-3 text-sm font-medium underline-offset-4 hover:bg-sand hover:underline ${id === 'book' ? 'text-ember lg:hidden' : ''}`}>{label}</a>)}
       <a href="#book-desktop" className="hidden rounded-md px-3 py-3 text-sm font-medium text-ember underline-offset-4 hover:bg-sand hover:underline lg:block">{zh ? '查日期' : 'Check dates'}</a>
     </nav>
@@ -28,7 +28,7 @@ export function StayOverview({ stay, language = 'en' }: { stay: Stay; language?:
 
 export function MobileStayBooking({ stay, language = 'en' }: { stay: Stay; language?: 'en' | 'zh-Hant' }) {
   const zh = language === 'zh-Hant';
-  return <section id="book" className="mt-6 scroll-mt-24 rounded-lg border border-line bg-white p-5 sm:p-6 lg:hidden">
+  return <section id="book" className="booking-panel mt-8 scroll-mt-24 lg:hidden">
     <h2 className="text-2xl">{zh ? '選日期與人數' : 'Check your dates'}</h2>
     <p className="mb-5 mt-2 text-sm text-stone">{zh ? '查看 Airbnb 即時空房與價格。' : 'See current availability and prices on Airbnb.'}</p>
     <BookingForm stay={stay} language={language} />

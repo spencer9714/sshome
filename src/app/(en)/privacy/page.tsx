@@ -42,7 +42,7 @@ const linkClass = 'text-ink underline hover:text-ember';
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+    <article className="journal-page mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
       <h1 className="text-4xl sm:text-5xl">Privacy Policy</h1>
       <p className="mt-3 text-sm text-stone">Last updated {pageUpdates[path]}</p>
       <p className="mt-6 text-xl leading-relaxed">

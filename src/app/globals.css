@@ -1,18 +1,19 @@
 @import 'tailwindcss';
+@import './luxury.css';
 
 @theme {
-  --color-bone: #f7f2e9;
-  --color-sand: #ebe2d2;
-  --color-ink: #1c2230;
-  --color-dusk: #252c44;
-  --color-stone: #5e5f62;
-  --color-line: #d9cfbc;
-  --color-ember: #b8472a;
-  --color-ember-dark: #973619;
-  --color-glow: #f0a273;
-  --color-olive: #47553a;
+  --color-bone: #faf9f6;
+  --color-sand: #efeee8;
+  --color-ink: #233730;
+  --color-dusk: #1d332c;
+  --color-stone: #626a64;
+  --color-line: #d9ddd6;
+  --color-ember: #345448;
+  --color-ember-dark: #223c31;
+  --color-glow: #d4ddb8;
+  --color-olive: #475c48;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-editorial), Georgia, serif;
   --font-sans: var(--font-instrument), system-ui, sans-serif;
 }
 
@@ -35,7 +36,7 @@
   h3 {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
 

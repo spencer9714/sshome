@@ -66,7 +66,7 @@ export default function ChineseCrewHousingPage() {
       <JsonLd data={faqSchema(faqs)} />
       <JsonLd data={breadcrumbSchema([{ name: '中文首頁', path: '/zh-tw' }, { name: '工程團隊住宿', path }])} />
 
-      <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
+      <article className="journal-page mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
         <p className="text-sm font-medium text-ember">工作住宿</p>
         <h1 className="mt-3 text-4xl leading-tight sm:text-5xl">Visalia 工程團隊與承包商住宿</h1>
         <p className="mt-6 text-xl leading-relaxed">

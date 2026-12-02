@@ -109,7 +109,7 @@ export default function GroupLodgingPage() {
         ])}
       />
 
-      <article className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
+      <article className="journal-page mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
         <p className="text-sm font-medium text-ember">Group stays</p>
         <h1 className="mt-3 text-4xl leading-tight sm:text-6xl">Group lodging near Sequoia National Park</h1>
         <p className="mt-6 text-xl leading-relaxed">

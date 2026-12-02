@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function ChineseAboutPage() {
-  return <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+  return <article className="journal-page mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
     <p className="text-sm font-medium text-ember">關於 SSHOME</p>
     <h1 className="mt-3 text-4xl sm:text-5xl">一起旅行，也有足夠的空間</h1>
     <p className="mt-6 text-xl leading-relaxed">我們在加州 Visalia 提供三間用心佈置的度假住宿。我們想提供的很簡單：讓家庭和團體在探險之間，有空間一起煮飯、放鬆、相處。</p>

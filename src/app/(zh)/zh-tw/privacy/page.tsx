@@ -42,7 +42,7 @@ const linkClass = 'text-ink underline hover:text-ember';
 
 export default function ChinesePrivacyPage() {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+    <article className="journal-page mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
       <h1 className="text-4xl sm:text-5xl">隱私權政策</h1>
       <p className="mt-3 text-sm text-stone">最後更新：{pageUpdates[path]}</p>
       <p className="mt-6 text-xl leading-relaxed">

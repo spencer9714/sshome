@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { airbnbUrl, type Stay } from '@/data/stays';
 
 const fieldClass =
-  'mt-1 w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm text-ink';
+  'mt-2 min-w-0 w-full rounded-none border border-line bg-white px-3 py-3 text-sm text-ink';
 
 function nextDay(date: string) {
   const value = new Date(`${date}T00:00:00Z`);
@@ -75,7 +75,7 @@ export function BookingForm({ stay, language = 'en' }: { stay: Stay; language?: 
       </p>
       <button
         type="submit"
-        className="w-full rounded-md bg-ember px-4 py-3 font-medium text-white transition-colors hover:bg-ember-dark"
+        className="w-full bg-ember px-4 py-4 text-sm font-medium text-white transition-colors hover:bg-ember-dark"
       >
         {zh ? (nights > 0 ? `到 Airbnb 查看 ${nights} 晚價格` : '前往 Airbnb') : (nights > 0 ? `Check ${nights} ${nights === 1 ? 'night' : 'nights'} on Airbnb` : 'Continue to Airbnb')}
       </button>

@@ -2,7 +2,7 @@
  * here. These Pages Router lint rules do not recognize the shared root wrapper. */
 /* eslint-disable @next/next/no-head-element, @next/next/no-before-interactive-script-outside-document */
 import type { Metadata } from 'next';
-import { Fraunces, Instrument_Sans } from 'next/font/google';
+import { Cormorant_Garamond, Instrument_Sans } from 'next/font/google';
 import { JsonLd } from '@/components/json-ld';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -13,7 +13,7 @@ import { Analytics } from '@/components/analytics';
 import Script from 'next/script';
 import { openAIAdsBootstrap, openAIAdsPixelId } from '@/lib/openai-pixel';
 
-const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' });
+const editorial = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-editorial', display: 'swap' });
 const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap' });
 
 export const baseMetadata: Metadata = {
@@ -38,7 +38,7 @@ export const baseMetadata: Metadata = {
 
 export function DocumentLayout({ children, language }: { children: React.ReactNode; language: 'en' | 'zh-Hant' }) {
   return (
-    <html lang={language} className={`${fraunces.variable} ${instrument.variable}`}>
+    <html lang={language} className={`${editorial.variable} ${instrument.variable}`}>
       <head>
         <Script id="openai-ads-pixel" strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: openAIAdsBootstrap(openAIAdsPixelId) }} />

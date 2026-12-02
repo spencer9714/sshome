@@ -141,7 +141,7 @@ export default function WinterGuidePage() {
         ])}
       />
 
-      <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
+      <article className="journal-page mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:py-20">
         <p className="text-sm font-medium text-ember">Winter guide</p>
         <h1 className="mt-3 text-4xl leading-tight sm:text-6xl">Visiting Sequoia in winter from Visalia</h1>
         <p className="mt-6 text-xl leading-relaxed">

@@ -2,7 +2,7 @@
  * here. These Pages Router lint rules do not recognize the shared root wrapper. */
 /* eslint-disable @next/next/no-head-element, @next/next/no-before-interactive-script-outside-document */
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Instrument_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { JsonLd } from '@/components/json-ld';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -13,8 +13,23 @@ import { Analytics } from '@/components/analytics';
 import Script from 'next/script';
 import { openAIAdsBootstrap, openAIAdsPixelId } from '@/lib/openai-pixel';
 
-const editorial = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500'], style: ['normal', 'italic'], variable: '--font-editorial', display: 'swap' });
-const instrument = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap' });
+// Bundle the existing typefaces so production builds never depend on Google Fonts requests.
+const editorial = localFont({
+  src: [
+    { path: '../assets/fonts/cormorant-garamond-latin.woff2', weight: '400 500', style: 'normal' },
+    { path: '../assets/fonts/cormorant-garamond-latin-italic.woff2', weight: '400 500', style: 'italic' },
+  ],
+  variable: '--font-editorial',
+  display: 'swap',
+  adjustFontFallback: 'Times New Roman',
+});
+const instrument = localFont({
+  src: '../assets/fonts/instrument-sans-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
+  variable: '--font-instrument',
+  display: 'swap',
+});
 
 export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),

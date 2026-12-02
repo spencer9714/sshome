@@ -9,7 +9,8 @@ export function StayHero({ stay, language = 'en' }: { stay: Stay; language?: 'en
   const lead = getHeroPhoto(stay);
   const inside = stay.photos.find(photo => photo.src === identity?.interiorPhoto && photo.src !== lead.src)
     ?? stay.photos.find(photo => /living|dining/.test(photo.src) && photo.src !== lead.src);
-  const outdoors = stay.photos.find(photo => /hot-tub|pergola|backyard/.test(photo.src) && photo.src !== lead.src);
+  const outdoorPhotos = stay.photos.filter(photo => /hot-tub|pergola|backyard|covered-patio/.test(photo.src) && photo.src !== lead.src);
+  const outdoors = outdoorPhotos.find(photo => (photo.width ?? 0) >= 2400) ?? outdoorPhotos[0];
   const supporting = [inside, outdoors].filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
   const description = zh
     ? stay.slug.startsWith('sand-') ? '私人泳池、推桿果嶺，與不必趕時間的午後。' : stay.slug.startsWith('luxury-') ? '撞球、閣樓遊戲與熱水池。回到家，還有值得期待的時光。' : '泳池邊放空，火坑旁聊天。讓假期慢慢展開。'

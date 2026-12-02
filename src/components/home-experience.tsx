@@ -19,15 +19,9 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
   const homePath = (stay: (typeof stays)[number]) => zh ? zhStayPath(stay.slug) : stayPath(stay);
   const faqs = zh ? siteFaqsZh : siteFaqs.filter((faq) => !['Which homes have a swimming pool?', 'How should two families or 10 to 14 guests choose a home?', 'How far is Visalia from Sequoia and Kings Canyon National Parks?'].includes(faq.question));
   const reviews = stays.flatMap((stay) => stay.reviews.map((review, index) => ({ review, stay, index }))).slice(0, 3);
-  const character = zh ? [
-    { label: '泳池畔的慢時光', description: '午後在泳池邊放空，晚上圍著火坑聊天。五間臥室，讓每個人都找到自己的角落。' },
-    { label: '游泳、推桿，隨心安排', description: '先打一輪推桿，還是先下水？泳池、果嶺與戶外休憩空間，把日常留在門外。' },
-    { label: '再玩一局，也不必趕時間', description: '撞球、閣樓遊戲與私人熱水池。白天出門探險，晚上也有值得期待的時光。' },
-  ] : [
-    { label: 'Poolside living', description: 'Afternoons by the water. Evenings around the fire pit. Five bedrooms and plenty of room to find your own little corner.' },
-    { label: 'A playful kind of escape', description: 'A swim, a putt, a long lunch outside. Your own pool and putting green, with nowhere else you need to be.' },
-    { label: 'Made for one more game', description: 'A pool table, loft games, and a private hot tub. For days out exploring and evenings worth staying in.' },
-  ];
+  const character = zh
+    ? ['私人泳池・熱水池・火坑', '私人泳池・熱水池・推桿果嶺', '撞球・閣樓遊戲・私人熱水池']
+    : ['Private pool · Hot tub · Fire pit', 'Private pool · Hot tub · Putting green', 'Pool table · Loft games · Private hot tub'];
   const journal = zh ? [
     { category: '國家公園', title: '巨杉之間，換個步調。', description: 'Sequoia 與 Kings Canyon 的路線、入口與行程，讓第一次自駕也能從容安排。', href: path('/sequoia-kings-canyon-guide'), action: '閱讀自駕指南' },
     { category: '當地生活', title: '住 Visalia 的美好日常。', description: '採買食材、找間餐廳，再回到自己的空間。一個方便補給、也值得停留的旅程起點。', href: path('/sequoia-kings-canyon-guide'), action: '認識 Visalia' },
@@ -41,61 +35,47 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
   return <>
     <JsonLd data={collectionSchema(language)} />
     <JsonLd data={faqSchema(faqs)} />
-    <section className="home-hero">
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="hero-image-frame">
+        {/* Account for the full landscape image behind a tall crop, especially on phones. */}
+        <Image src="/stays/desert-retreat/living-room-1-hq.jpg" alt={zh ? 'Sage House 的綠色絨布沙發、木質休閒椅與灑入客廳的自然光' : 'Green velvet, warm wood, and natural light in the living room at The Sage House'} fill priority quality={90} sizes="(max-width: 767px) max(100vw, clamp(930px, 150svh, 1470px)), max(100vw, clamp(1050px, 150svh, 1650px))" className="hero-photo" />
+      </div>
+      <div className="hero-shade" aria-hidden="true" />
       <div className="hero-copy">
-        <p className="eyebrow">{zh ? '加州 VISALIA・私人度假住宿' : 'A private collection · Visalia, California'}</p>
-        <h1 className="hero-heading">{zh ? <>把假期，<em>過成喜歡的樣子。</em></> : <>A slower kind <em>of California.</em></>}</h1>
-        <p className="hero-description">{zh ? '三間各有個性的整棟住宿。為 Sequoia 與 Kings Canyon 而來，也為一起度過的時光停留。' : 'Three distinctive homes. A gateway to Sequoia & Kings Canyon. And a little more time for the people you came with.'}</p>
-        <div className="hero-actions">
-          <Link href="#homes" className="text-link">{zh ? '探索私人度假系列' : 'Discover the collection'}</Link>
-        </div>
+        <p className="eyebrow">{zh ? '加州 VISALIA・整棟度假住宿' : 'Private homes · Visalia, California'}</p>
+        <h1 id="home-title" className="hero-heading">{zh ? <>留一點時間，<br />給喜歡的生活。</> : <>A place to<br /><em>slow down.</em></>}</h1>
+        <p className="hero-description">{zh ? '為 Sequoia 與 Kings Canyon 而來，為相聚的時光停留。' : 'Come for Sequoia & Kings Canyon. Stay for a little more.'}</p>
+        <Link href="#homes" className="hero-reserve">{zh ? '探索三間住宿' : 'Find your stay'}<span aria-hidden="true">↗</span></Link>
       </div>
-      <figure className="hero-visual">
-        <div className="hero-image-frame">
-          <Image src="/stays/desert-retreat/pool-baja-shelf-hq.jpg" alt={zh ? 'Sage House 的私人泳池、池內躺椅與陽光下的住宅' : 'The Sage House private pool, in-water loungers, and sunlit home in Visalia'} fill priority quality={90} sizes="(min-width: 1920px) 1920px, 100vw" className="hero-photo" />
-        </div>
-        <figcaption className="hero-caption">
-          <span>{zh ? '泳池畔的午後' : 'The afternoon is yours'}</span>
-          <Link href={homePath(stays[0])} className="hero-house-link"><span className="house-theme" data-house="sage"><span className="house-color-swatch" aria-hidden="true" /></span>The Sage House</Link>
-        </figcaption>
-      </figure>
-    </section>
-
-    <nav className="editorial-shell arrival-strip" aria-label={zh ? '選擇你的度假屋' : 'Choose your home'}>
-      {stays.map(stay => <Link href={homePath(stay)} key={stay.slug}><HouseColorMark slug={stay.slug} language={language} /><span className="arrival-house-name">{stay.name}</span><span className="arrival-house-facts">{zh ? `${stay.bedrooms} 間臥室・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · Up to ${stay.guests} guests`}</span></Link>)}
-    </nav>
-
-    <section className="editorial-shell section-space intro-grid">
-      <p className="eyebrow">{zh ? '三間住宿，三種色彩個性' : 'The collection, in color'}</p>
-      <div>
-        <h2 className="display-title">{zh ? <>用一種顏色，<br /><em>記住一段假期。</em></> : <>Three homes.<br /><em>A California palette.</em></>}</h2>
-        <p className="intro-copy">{zh ? 'Sage 的草本綠、Sand 的暖砂色、Amber 的琥珀暖意。每個名字都能在室內找到呼應：沙發的色調、木質的溫度，與各自的生活步調。選一間，住進喜歡的氛圍。' : 'Earthy sage. Sun-warmed sand. Golden amber. Each name has a feeling, and each home brings it to life through color, texture, and the little details you notice when you settle in.'}</p>
-        <div className="collection-palette" aria-label={zh ? '探索三間住宿的色彩' : 'Explore the three house palettes'}>
-          {stays.map(stay => <Link key={stay.slug} href={homePath(stay)} aria-label={zh ? `探索 ${stay.name} 的色彩與空間` : `Explore the colors and interiors of ${stay.name}`}><HouseColorMark slug={stay.slug} language={language} /></Link>)}
+      <div className="hero-footer">
+        <Link href={homePath(stays[0])} className="hero-house-link"><span className="hero-location-dot" aria-hidden="true" />The Sage House<span aria-hidden="true">↗</span></Link>
+        <div className="hero-footer-actions">
+          <Link href="#homes" className="hero-scroll" aria-label={zh ? '往下探索住宿' : 'Discover the collection'}><span className="hero-scroll-label">{zh ? '往下探索' : 'Discover the collection'}</span><span aria-hidden="true">↓</span></Link>
+          <label className="hero-motion-control">
+            <input type="checkbox" className="sr-only hero-motion-toggle" aria-label={zh ? '暫停背景照片動態' : 'Pause background photo motion'} />
+            <svg className="hero-pause-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 2.5v9m5-9v9" stroke="currentColor" strokeWidth="1.5" /></svg>
+            <svg className="hero-play-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m5 2.5 6 4.5-6 4.5v-9Z" fill="currentColor" /></svg>
+          </label>
         </div>
       </div>
     </section>
 
-    <section id="homes" className="editorial-shell pb-20 lg:pb-32">
+    <section id="homes" className="editorial-shell section-space">
       <div className="collection-heading">
-        <div><p className="eyebrow">{zh ? '三間住宿，三種度假步調' : 'The collection'}</p><h2 className="display-title mt-4">{zh ? '找到你的那一間。' : 'Find your kind of escape.'}</h2></div>
+        <div><p className="eyebrow">{zh ? '三間住宿，三種色彩個性' : 'Three homes. Three distinct personalities.'}</p><h2 className="display-title mt-4">{zh ? '找到你的那一間。' : 'Find your kind of escape.'}</h2><p className="collection-intro">{zh ? 'Sage 的草本綠、Sand 的暖砂色、Amber 的琥珀暖意。選一種喜歡的色調，住進假期。' : 'Earthy sage. Sun-warmed sand. Golden amber. A different shade of California in every home.'}</p></div>
         <Link href="#compare" className="text-link">{zh ? '比較床位與設施' : 'Compare the details'}</Link>
       </div>
       <div className="residences-grid">
         {stays.map((stay, index) => <article key={stay.slug} className="house-theme residence-card" data-house={getHouseIdentity(stay.slug)?.key}>
           <div className="residence-photography">
             <Link href={homePath(stay)} className="residence-image" aria-label={zh ? `探索 ${stay.name}` : `Explore ${stay.name}`}>
-              <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill quality={stay.slug.startsWith('desert-') ? 90 : 75} sizes="(min-width: 1024px) 60vw, 100vw" />
+              <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill quality={stay.slug.startsWith('desert-') ? 90 : 75} sizes="(min-width: 1024px) 55vw, (min-width: 768px) 60vw, 125vw" />
             </Link>
-            <div className="residence-inset" aria-hidden="true">
-              <Image src={index === 2 ? '/stays/luxury-family-home/primary-bedroom-1.jpg' : getHouseIdentity(stay.slug)!.interiorPhoto} alt="" fill sizes="(min-width: 1024px) 220px, 120px" />
-            </div>
           </div>
           <div className="residence-copy">
             <HouseColorMark slug={stay.slug} language={language} />
             <h3 className="residence-title"><Link href={homePath(stay)}>{stay.name}</Link></h3>
-            <p className="residence-kicker">{character[index].label}</p>
-            <p className="residence-description">{character[index].description}</p>
+            <p className="residence-kicker">{character[index]}</p>
             <p className="residence-facts">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests`}</p>
             <div className="residence-actions">
               <Link href={homePath(stay)} className="text-link">{zh ? '探索這間住宿' : 'Explore the home'}</Link>

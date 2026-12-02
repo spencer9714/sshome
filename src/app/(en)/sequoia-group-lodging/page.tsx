@@ -13,7 +13,7 @@ const path = '/sequoia-group-lodging';
 const title = 'Sequoia Group Lodging in Visalia: Homes for 10 to 28 Guests';
 const description =
   'Three private Visalia homes for groups of 10 to 14 near Sequoia, plus two homes next door for up to 28. Review sleeping arrangements and check dates on Airbnb.';
-const image = '/stays/desert-retreat/dining.jpg';
+const image = '/stays/desert-retreat/dining-hq.jpg';
 
 export const metadata: Metadata = {
   title: { absolute: title },

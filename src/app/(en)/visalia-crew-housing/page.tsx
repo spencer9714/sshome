@@ -13,7 +13,7 @@ const path = '/visalia-crew-housing';
 const title = 'Visalia Crew Housing for Contractors & Work Teams | SSHOME';
 const description =
   'Visalia homes for work crews: a separate bed for 5 or 6 per home, or 12 in two homes next door. Full kitchens, laundry, parking. Up to 29 days on Airbnb.';
-const image = '/stays/desert-retreat/kitchen-1.jpg';
+const image = '/stays/desert-retreat/kitchen-1-hq.jpg';
 
 export const metadata: Metadata = {
   title: { absolute: title },

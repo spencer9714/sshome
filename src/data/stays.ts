@@ -1,6 +1,7 @@
 import trackingConfig from './tracking-config.json';
+import sagePhotoSizes from './sage-photo-sizes.json';
 
-export type Photo = { src: string; alt: string; space: string };
+export type Photo = { src: string; alt: string; space: string; width?: number; height?: number };
 
 export type Faq = { question: string; answer: string };
 
@@ -49,13 +50,14 @@ export const factsCheckedOn = '2026-11-18';
 
 export const airbnbUrl = (stay: Stay) => `https://www.airbnb.com/rooms/${stay.airbnbId}`;
 
-const photo = (folder: string) => (file: string, alt: string, space: string): Photo => ({
+const photo = (folder: string, dimensions?: Record<string, { width: number; height: number }>) => (file: string, alt: string, space: string): Photo => ({
   src: `/stays/${folder}/${file}.jpg`,
   alt,
   space,
+  ...dimensions?.[file],
 });
 
-const desert = photo('desert-retreat');
+const desert = photo('desert-retreat', sagePhotoSizes);
 const family = photo('luxury-family-home');
 const sand = photo('sand-house');
 
@@ -176,53 +178,53 @@ export const stays: Stay[] = [
       { question: 'Can I work remotely from The Sage House?', answer: 'Yes. Bedroom 2 has a desk, chair, monitor and lamp, and the home has Wifi.' },
     ],
     photos: [
-      desert('pool-1', 'Private pool glowing at sunset behind the two-story home at The Sage House in Visalia', 'Pool'),
-      desert('living-room-1-hq', 'Living room with a green velvet sofa, gallery wall and 98-inch TV', 'Living room'),
-      desert('pool-4', 'In-water loungers on the shallow Baja shelf of the private pool', 'Pool'),
-      desert('backyard-3', 'Fire pit circled by Adirondack chairs in the desert-landscaped backyard', 'Backyard & patio'),
-      desert('kitchen-1', 'Fully equipped kitchen at The Sage House', 'Kitchen'),
       desert('pool-baja-shelf-hq', 'Daylight view of the private pool, in-water loungers and the two-story home at The Sage House in Visalia', 'Pool'),
-      desert('pool-3', 'Private pool and backyard at The Sage House', 'Pool'),
-      desert('pool-5', 'Private pool and patio at The Sage House', 'Pool'),
-      desert('hot-tub-1', 'Private hot tub in the backyard', 'Hot tub'),
-      desert('hot-tub-2', 'Hot tub and seating in the backyard', 'Hot tub'),
-      desert('backyard-1', 'Fire pit lit at dusk with chairs and landscape lighting', 'Backyard & patio'),
-      desert('backyard-2', 'Round fire pit with Adirondack chairs at dusk', 'Backyard & patio'),
-      desert('backyard-4', 'Patio dining table under an umbrella at dusk', 'Backyard & patio'),
-      desert('turf-cornhole', 'Artificial turf area with cornhole boards', 'Backyard & patio'),
-      desert('patio-dining', 'Patio dining table under an umbrella, with the hot tub and BBQ grill', 'Backyard & patio'),
-      desert('covered-patio', 'Covered patio chairs beside the lawn and cornhole boards', 'Backyard & patio'),
-      desert('backyard-night', 'Landscape lighting along the backyard at night', 'Backyard & patio'),
-      desert('living-room-2', 'Living room seating at The Sage House', 'Living room'),
-      desert('nex-playground', 'Nex Playground with interactive, motion-controlled games', 'Living room'),
+      desert('pool-1-original', 'Private pool glowing at sunset behind the two-story home at The Sage House in Visalia', 'Pool'),
+      desert('living-room-1-hq', 'Living room with a green velvet sofa, gallery wall and 98-inch TV', 'Living room'),
+      desert('pool-4-original', 'In-water loungers on the shallow Baja shelf of the private pool', 'Pool'),
+      desert('covered-patio-hq', 'Covered patio chairs beside the lawn and cornhole boards', 'Backyard & patio'),
+      desert('backyard-3-original', 'Fire pit circled by Adirondack chairs in the desert-landscaped backyard', 'Backyard & patio'),
+      desert('kitchen-1-hq', 'Fully equipped kitchen at The Sage House', 'Kitchen'),
+      desert('pool-3-original', 'Private pool and backyard at The Sage House', 'Pool'),
+      desert('pool-5-original', 'Private pool and patio at The Sage House', 'Pool'),
+      desert('hot-tub-1-original', 'Private hot tub in the backyard', 'Hot tub'),
+      desert('hot-tub-2-original', 'Hot tub and seating in the backyard', 'Hot tub'),
+      desert('backyard-1-original', 'Fire pit lit at dusk with chairs and landscape lighting', 'Backyard & patio'),
+      desert('backyard-2-original', 'Round fire pit with Adirondack chairs at dusk', 'Backyard & patio'),
+      desert('backyard-4-original', 'Patio dining table under an umbrella at dusk', 'Backyard & patio'),
+      desert('turf-cornhole-hq', 'Artificial turf area with cornhole boards', 'Backyard & patio'),
+      desert('patio-dining-original', 'Patio dining table under an umbrella, with the hot tub and BBQ grill', 'Backyard & patio'),
+      desert('backyard-night-hq', 'Landscape lighting along the backyard at night', 'Backyard & patio'),
+      desert('living-room-2-hq', 'Living room seating at The Sage House', 'Living room'),
+      desert('nex-playground-hq', 'Nex Playground with interactive, motion-controlled games', 'Living room'),
       desert('living-room-3-hq', 'Green velvet sofa and coffee table beneath a framed gallery wall', 'Living room'),
-      desert('kitchen-fire-pit-view', 'Kitchen window overlooking the backyard fire pit', 'Kitchen'),
-      desert('kitchen-2', 'Kitchen with wood cabinets, stainless appliances and a bar-height island', 'Kitchen'),
-      desert('kitchen-3', 'Kitchen with glass-front cabinets, dishes and open drawers', 'Kitchen'),
-      desert('pantry', 'Pantry with an Instant Pot, blender, electric kettle, fire safety supplies, first aid kit and air mattresses', 'Kitchen'),
-      desert('dining', 'Dining area at The Sage House', 'Dining area'),
-      desert('bedroom-1', 'Bedroom 1 with a king bed', 'Bedroom 1'),
-      desert('bedroom-1-2', 'Bedroom 1 king bed with layered pillows and abstract art', 'Bedroom 1'),
-      desert('bedroom-2', 'Bedroom 2 with a queen bed', 'Bedroom 2'),
-      desert('bedroom-2-2', 'Bedroom 2 queen bed with an iron frame and green throw', 'Bedroom 2'),
-      desert('bedroom-2-3', 'Bedroom 2 queen bed with framed art and matching lamps', 'Bedroom 2'),
-      desert('bedroom-3', 'Bedroom 3 with a queen bed', 'Bedroom 3'),
-      desert('bedroom-3-2', 'Bedroom 3 queen bed with a wood headboard and matching nightstands', 'Bedroom 3'),
-      desert('bedroom-3-3', 'Close view of the Bedroom 3 queen bed and pillows', 'Bedroom 3'),
-      desert('bedroom-4', 'Bedroom 4 with a queen bed', 'Bedroom 4'),
-      desert('bedroom-4-2', 'Bedroom 4 queen bed with patterned pillows and framed portraits', 'Bedroom 4'),
-      desert('bedroom-5', 'Bedroom 5 with two twin beds', 'Bedroom 5'),
-      desert('bedroom-5-2', 'Bedroom 5 twin beds with a shared nightstand', 'Bedroom 5'),
-      desert('bedroom-5-rocking-sheep', 'Rocking sheep for little ones in Bedroom 5', 'Bedroom 5'),
-      desert('bathroom-1', 'Full bathroom at The Sage House', 'Bathroom 1'),
-      desert('bathroom-1-2', 'Full bathroom 1 with a double vanity', 'Bathroom 1'),
-      desert('bathroom-1-3', 'Full bathroom 1 double sinks with towels and a large mirror', 'Bathroom 1'),
-      desert('bathroom-2', 'Full bathroom 2 with a shower and tub, sink and toiletries', 'Bathroom 2'),
-      desert('bathroom-3', 'Full bathroom 3 with a sink, towels and toilet', 'Bathroom 3'),
-      desert('bathroom-3-2', 'Full bathroom 3 shower and tub with toiletries', 'Bathroom 3'),
-      desert('laundry', 'Upstairs laundry room with washer, dryer, iron and ironing board', 'Laundry room'),
-      desert('workspace', 'Dedicated workspace with desk and monitor', 'Workspace'),
-      desert('ev-charging', 'EV charger, available for an additional fee', 'EV charging'),
+      desert('kitchen-fire-pit-view-web', 'Kitchen window overlooking the backyard fire pit', 'Kitchen'),
+      desert('kitchen-2-hq', 'Kitchen with wood cabinets, stainless appliances and a bar-height island', 'Kitchen'),
+      desert('kitchen-3-hq', 'Kitchen with glass-front cabinets, dishes and open drawers', 'Kitchen'),
+      desert('pantry-web', 'Pantry with an Instant Pot, blender, electric kettle, fire safety supplies, first aid kit and air mattresses', 'Kitchen'),
+      desert('dining-hq', 'Dining area at The Sage House', 'Dining area'),
+      desert('bedroom-1-hq', 'Bedroom 1 with a king bed', 'Bedroom 1'),
+      desert('bedroom-1-2-hq', 'Bedroom 1 king bed with layered pillows and abstract art', 'Bedroom 1'),
+      desert('bedroom-2-hq', 'Bedroom 2 with a queen bed', 'Bedroom 2'),
+      desert('bedroom-2-2-hq', 'Bedroom 2 queen bed with an iron frame and green throw', 'Bedroom 2'),
+      desert('bedroom-2-3-hq', 'Bedroom 2 queen bed with framed art and matching lamps', 'Bedroom 2'),
+      desert('bedroom-3-hq', 'Bedroom 3 with a queen bed', 'Bedroom 3'),
+      desert('bedroom-3-2-hq', 'Bedroom 3 queen bed with a wood headboard and matching nightstands', 'Bedroom 3'),
+      desert('bedroom-3-3-hq', 'Close view of the Bedroom 3 queen bed and pillows', 'Bedroom 3'),
+      desert('bedroom-4-hq', 'Bedroom 4 with a queen bed', 'Bedroom 4'),
+      desert('bedroom-4-2-hq', 'Bedroom 4 queen bed with patterned pillows and framed portraits', 'Bedroom 4'),
+      desert('bedroom-5-hq', 'Bedroom 5 with two twin beds', 'Bedroom 5'),
+      desert('bedroom-5-2-hq', 'Bedroom 5 twin beds with a shared nightstand', 'Bedroom 5'),
+      desert('bedroom-5-rocking-sheep-hq', 'Rocking sheep for little ones in Bedroom 5', 'Bedroom 5'),
+      desert('bathroom-1-hq', 'Full bathroom at The Sage House', 'Bathroom 1'),
+      desert('bathroom-1-2-hq', 'Full bathroom 1 with a double vanity', 'Bathroom 1'),
+      desert('bathroom-1-3-hq', 'Full bathroom 1 double sinks with towels and a large mirror', 'Bathroom 1'),
+      desert('bathroom-2-original', 'Full bathroom 2 with a shower and tub, sink and toiletries', 'Bathroom 2'),
+      desert('bathroom-3-original', 'Full bathroom 3 with a sink, towels and toilet', 'Bathroom 3'),
+      desert('bathroom-3-2-original', 'Full bathroom 3 shower and tub with toiletries', 'Bathroom 3'),
+      desert('laundry-hq', 'Upstairs laundry room with washer, dryer, iron and ironing board', 'Laundry room'),
+      desert('workspace-hq', 'Dedicated workspace with desk and monitor', 'Workspace'),
+      desert('ev-charging-hq', 'EV charger, available for an additional fee', 'EV charging'),
     ],
   },
   {

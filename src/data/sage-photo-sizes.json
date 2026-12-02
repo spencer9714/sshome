@@ -1,0 +1,190 @@
+{
+  "pool-1-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "living-room-1-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "pool-4-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "backyard-3-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "kitchen-1-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "pool-baja-shelf-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "pool-3-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "pool-5-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "hot-tub-1-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "hot-tub-2-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "backyard-1-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "backyard-2-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "backyard-4-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "turf-cornhole-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "patio-dining-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "covered-patio-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "backyard-night-hq": {
+    "width": 2400,
+    "height": 3600
+  },
+  "living-room-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "nex-playground-hq": {
+    "width": 3600,
+    "height": 2700
+  },
+  "living-room-3-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "kitchen-fire-pit-view-web": {
+    "width": 1440,
+    "height": 960
+  },
+  "kitchen-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "kitchen-3-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "pantry-web": {
+    "width": 1440,
+    "height": 2160
+  },
+  "dining-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-1-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-1-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-2-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-2-3-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-3-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-3-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-3-3-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-4-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-4-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-5-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-5-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bedroom-5-rocking-sheep-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bathroom-1-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bathroom-1-2-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bathroom-1-3-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "bathroom-2-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "bathroom-3-original": {
+    "width": 1536,
+    "height": 1024
+  },
+  "bathroom-3-2-original": {
+    "width": 1024,
+    "height": 1536
+  },
+  "laundry-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "workspace-hq": {
+    "width": 3600,
+    "height": 2400
+  },
+  "ev-charging-hq": {
+    "width": 2025,
+    "height": 3600
+  }
+}

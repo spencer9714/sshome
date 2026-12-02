@@ -12,7 +12,7 @@ import { absoluteUrl } from '@/lib/site';
 const path = '/zh-tw/sequoia-group-lodging';
 const title = '紅杉國家公園團體住宿｜Visalia 10～28人整棟包棟';
 const description = '兩個家庭或10～14人去紅杉國家公園住哪裡？比較 SSHOME 在 Visalia 的三間整棟住宿，其中兩間相鄰可住到28人，看床位分配範例，再到 Airbnb 訂房。';
-const image = '/stays/desert-retreat/dining.jpg';
+const image = '/stays/desert-retreat/dining-hq.jpg';
 
 export const metadata: Metadata = {
   title: { absolute: title },

@@ -13,7 +13,7 @@ import { absoluteUrl } from '@/lib/site';
 const path = '/zh-tw/visalia-crew-housing';
 const title = 'Visalia 工程團隊與承包商住宿｜整棟住宿最長29天';
 const description = '在 Visalia 施工或出差？SSHOME 三間整棟住宿每間可讓 5～6 人每人一張床，相鄰兩間合訂可達 12 人，有完整廚房、洗衣間，附車道停車位，額外車輛請先向房東確認，透過 Airbnb 訂房，最長可住29天。';
-const image = '/stays/desert-retreat/kitchen-1.jpg';
+const image = '/stays/desert-retreat/kitchen-1-hq.jpg';
 
 export const metadata: Metadata = {
   title: { absolute: title },

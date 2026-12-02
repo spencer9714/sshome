@@ -75,8 +75,8 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     <section id="together" className="together-section section-space">
       <div className="editorial-shell together-grid">
         <div className="together-pictures">
-          <figure className="together-picture"><Image src="/stays/desert-retreat/dining-hq.jpg" alt={zh ? 'Sage House 的木質餐桌與環繞座椅，窗邊灑入自然光' : 'A wood dining table and chairs in natural light at The Sage House'} fill quality={90} sizes="(min-width: 768px) 44vw, 85vw" /><figcaption className="together-photo-caption">{zh ? 'Sage・室內餐桌' : 'Sage · Dining room'}</figcaption></figure>
-          <figure className="together-picture"><Image src="/stays/sand-house/outdoor-dining.jpg" alt={zh ? 'Sand House 戶外餐桌上的餐盤、酒杯與綠色植栽' : 'Plates, wine glasses, and greenery on the outdoor dining table at The Sand House'} fill quality={90} sizes="(min-width: 768px) 44vw, 85vw" /><figcaption className="together-photo-caption">{zh ? 'Sand・戶外餐桌' : 'Sand · Outdoor dining'}</figcaption></figure>
+          <figure className="together-picture"><div className="together-image-frame"><Image src="/stays/desert-retreat/dining-hq.jpg" alt={zh ? 'Sage House 的木質餐桌與環繞座椅，窗邊灑入自然光' : 'A wood dining table and chairs in natural light at The Sage House'} fill quality={90} sizes="(min-width: 1024px) 22vw, (min-width: 768px) 42vw, 100vw" /></div><figcaption className="together-photo-caption">{zh ? 'Sage・室內餐桌' : 'Sage · Dining room'}</figcaption></figure>
+          <figure className="together-picture together-picture-landscape"><div className="together-image-frame"><Image src="/stays/sand-house/fire-pit-dusk-hq.jpg" alt={zh ? 'Sand House 黃昏時點燃的火坑，周圍環繞六張戶外休閒椅' : 'Six Adirondack chairs around a lit fire pit at dusk at The Sand House'} fill quality={90} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 58vw, 100vw" /></div><figcaption className="together-photo-caption">{zh ? 'Sand・黃昏火坑' : 'Sand · Fireside evenings'}</figcaption></figure>
         </div>
         <div className="together-copy">
           <p className="eyebrow">{zh ? 'SAGE ＋ SAND・相鄰兩棟' : 'Sage + Sand · Better together'}</p>

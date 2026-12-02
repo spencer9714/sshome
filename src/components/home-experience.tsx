@@ -10,6 +10,8 @@ import { siteFaqsZh, staysZh } from '@/data/stays-zh';
 import { zhStayPath } from '@/lib/locales';
 import { collectionSchema, faqSchema, stayPath } from '@/lib/schema';
 import { parkFacts } from '@/lib/site';
+import { getHouseIdentity } from '@/data/house-identities';
+import { HouseColorMark } from '@/components/house-color-mark';
 
 export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant' }) {
   const zh = language === 'zh-Hant';
@@ -40,18 +42,24 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     <JsonLd data={collectionSchema(language)} />
     <JsonLd data={faqSchema(faqs)} />
     <section className="home-hero">
-      <Image src="/stays/sand-house/pool-sunset.jpg" alt={zh ? 'Sand House 的私人泳池與加州夕陽' : 'The Sand House private pool beneath a California sunset'} fill priority sizes="100vw" className="hero-photo" />
-      <div className="hero-shade" />
-      <div className="editorial-shell hero-copy">
+      <div className="hero-copy">
         <p className="eyebrow">{zh ? '加州 VISALIA・整棟度假住宿' : 'Private stays · Visalia, California'}</p>
         <h1 className="hero-heading">{zh ? <>把日子，<em>留給喜歡的事。</em></> : <>Somewhere<em>to slow down.</em></>}</h1>
         <p className="hero-description">{zh ? '白天走進 Sequoia 與 Kings Canyon，傍晚回到自己的度假時光。三間風格各異的整棟住宿，等你入住。' : 'Three private Visalia homes for Sequoia & Kings Canyon adventures—and the afternoons in between.'}</p>
         <div className="hero-actions">
-          <Link href="#homes" className="button-light">{zh ? '尋找你的度假屋' : 'Find your stay'}</Link>
+          <Link href="#homes" className="button-primary">{zh ? '尋找你的度假屋' : 'Find your stay'}</Link>
           <Link href="#together" className="text-link">{zh ? '一起旅行，住在隔壁' : 'Stay next door'}</Link>
         </div>
       </div>
-      <p className="hero-caption">{zh ? '泳池夕照・The Sand House' : 'Poolside at The Sand House'}</p>
+      <figure className="hero-visual">
+        <div className="hero-image-frame">
+          <Image src="/stays/desert-retreat/living-room-3-hq.jpg" alt={zh ? 'Sage House 的綠色沙發、畫作與天然石紋茶几' : 'The Sage House living room with a green sofa, gallery wall, and stone coffee table'} fill priority quality={90} sizes="(min-width: 1536px) 975px, (min-width: 1286px) 63vw, (min-width: 1024px) 810px, 100vw" className="hero-photo" />
+        </div>
+        <figcaption className="hero-caption">
+          <span>{zh ? '空間一隅' : 'In the details'}</span>
+          <Link href={homePath(stays[0])} className="hero-house-link"><span className="house-theme" data-house="sage"><span className="house-color-swatch" aria-hidden="true" /></span>The Sage House</Link>
+        </figcaption>
+      </figure>
     </section>
 
     <div className="editorial-shell arrival-strip">
@@ -61,10 +69,13 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     </div>
 
     <section className="editorial-shell section-space intro-grid">
-      <p className="eyebrow">{zh ? '旅行，也是一種生活' : 'The art of staying a little longer'}</p>
+      <p className="eyebrow">{zh ? '三間住宿，三種色彩個性' : 'The collection, in color'}</p>
       <div>
-        <h2 className="display-title">{zh ? <>出門是風景，<br /><em>回來是自己的時光。</em></> : <>A little farther<br /><em>from the everyday.</em></>}</h2>
-        <p className="intro-copy">{zh ? '不必每天把行程排滿。在巨杉步道之間，留一個下午游泳、一頓不趕時間的晚餐，或一場還不想結束的遊戲。住在 Visalia，公園探索與一起生活的樂趣，都有位置。' : 'Walk among giants. Take the long way back. Then trade your hiking boots for bare feet and let dinner take its time. Here in Visalia, the best part of the trip might be the time you didn’t plan.'}</p>
+        <h2 className="display-title">{zh ? <>用一種顏色，<br /><em>記住一段假期。</em></> : <>Three homes.<br /><em>A California palette.</em></>}</h2>
+        <p className="intro-copy">{zh ? 'Sage 的草本綠、Sand 的暖砂色、Amber 的琥珀暖意。每個名字都能在室內找到呼應：沙發的色調、木質的溫度，與各自的生活步調。選一間，住進喜歡的氛圍。' : 'Earthy sage. Sun-warmed sand. Golden amber. Each name has a feeling, and each home brings it to life through color, texture, and the little details you notice when you settle in.'}</p>
+        <div className="collection-palette" aria-label={zh ? '探索三間住宿的色彩' : 'Explore the three house palettes'}>
+          {stays.map(stay => <Link key={stay.slug} href={homePath(stay)} aria-label={zh ? `探索 ${stay.name} 的色彩與空間` : `Explore the colors and interiors of ${stay.name}`}><HouseColorMark slug={stay.slug} language={language} /></Link>)}
+        </div>
       </div>
     </section>
 
@@ -74,12 +85,13 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
         <Link href="#compare" className="text-link">{zh ? '比較床位與設施' : 'Compare the details'}</Link>
       </div>
       <div className="residences-grid">
-        {stays.map((stay, index) => <article key={stay.slug}>
+        {stays.map((stay, index) => <article key={stay.slug} className="house-theme residence-card" data-house={getHouseIdentity(stay.slug)?.key}>
           <Link href={homePath(stay)} className="residence-image" aria-label={zh ? `探索 ${stay.name}` : `Explore ${stay.name}`}>
             <Image src={getHeroPhoto(stay).src} alt={getHeroPhoto(stay).alt} fill sizes="(min-width: 768px) 32vw, 100vw" />
             <span className="residence-category">{character[index].label}</span>
           </Link>
           <h3 className="residence-title"><Link href={homePath(stay)}>{stay.name}</Link></h3>
+          <HouseColorMark slug={stay.slug} language={language} />
           <p className="residence-facts">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests`}</p>
           <p className="residence-description">{character[index].description}</p>
           <div className="residence-actions">
@@ -136,7 +148,7 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     </section>
 
     <section id="compare" className="editorial-shell comparison-section">
-      <details><summary><h2>{zh ? '找到適合大家的住宿。' : 'The right home for your people.'}</h2><span className="text-2xl" aria-hidden="true">+</span></summary><div className="comparison-content"><p className="mb-7 max-w-2xl leading-relaxed text-stone">{zh ? '仔細看看床位、設施與停車安排。每棟最多 14 人，包含加床；兩棟相鄰的是 Sage 與 Sand。' : 'A closer look at the beds, amenities, and practical details. Each home sleeps up to 14, including extra sleeping spaces. Sage and Sand are next door to each other.'}</p>{zh ? <div className="grid gap-6 md:grid-cols-3">{stays.map((stay) => <article key={stay.slug} className="border border-line p-6"><h3 className="text-3xl">{stay.name}</h3><dl className="mt-5 divide-y divide-line text-sm">{([['戶外', 'outdoor'], ['室內', 'indoor'], ['工作區', 'work'], ['停車', 'parking']] as const).map(([label, key]) => <div key={key} className="py-3"><dt className="font-medium">{label}</dt><dd className="mt-2 leading-relaxed text-stone">{staysZh[stay.slug].compare[key]}</dd></div>)}</dl><Link href={homePath(stay)} className="text-link">查看完整床位與設施</Link></article>)}</div> : <CompareTable />}</div></details>
+      <details><summary><h2>{zh ? '找到適合大家的住宿。' : 'The right home for your people.'}</h2><span className="text-2xl" aria-hidden="true">+</span></summary><div className="comparison-content"><p className="mb-7 max-w-2xl leading-relaxed text-stone">{zh ? '仔細看看床位、設施與停車安排。每棟最多 14 人，包含加床；兩棟相鄰的是 Sage 與 Sand。' : 'A closer look at the beds, amenities, and practical details. Each home sleeps up to 14, including extra sleeping spaces. Sage and Sand are next door to each other.'}</p>{zh ? <div className="grid gap-6 md:grid-cols-3">{stays.map((stay) => <article key={stay.slug} className="border border-line p-6"><h3 className="text-3xl">{stay.name}</h3><div className="mt-2"><HouseColorMark slug={stay.slug} language={language} /></div><dl className="mt-5 divide-y divide-line text-sm">{([['戶外', 'outdoor'], ['室內', 'indoor'], ['工作區', 'work'], ['停車', 'parking']] as const).map(([label, key]) => <div key={key} className="py-3"><dt className="font-medium">{label}</dt><dd className="mt-2 leading-relaxed text-stone">{staysZh[stay.slug].compare[key]}</dd></div>)}</dl><Link href={homePath(stay)} className="text-link">查看完整床位與設施</Link></article>)}</div> : <CompareTable />}</div></details>
     </section>
 
     <section id="faq" className="editorial-shell section-space faq-section"><p className="eyebrow">{zh ? '出發之前' : 'Before you arrive'}</p><h2 className="display-title">{zh ? '你可能想知道。' : 'A few things you might be wondering.'}</h2><div><FaqList faqs={faqs} /></div></section>

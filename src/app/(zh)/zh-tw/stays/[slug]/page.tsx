@@ -16,6 +16,7 @@ import { ratingLabelsZh, sharedNotesZh, staysZh } from '@/data/stays-zh';
 import { languageAlternates, zhStayPath } from '@/lib/locales';
 import { breadcrumbSchema, faqSchema, rentalPageSchema, stayPath, staySchema } from '@/lib/schema';
 import { absoluteUrl } from '@/lib/site';
+import { getHouseIdentity } from '@/data/house-identities';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -36,7 +37,7 @@ export default async function ChineseStay({ params }: Props) {
   const stay = getStay(slug);
   if (!stay || !staysZh[slug]) notFound();
   const text = staysZh[slug];
-  return <article className="stay-page editorial-shell pb-28 lg:pb-24">
+  return <article className="house-theme stay-page editorial-shell pb-28 lg:pb-24" data-house={getHouseIdentity(stay.slug)?.key}>
     <JsonLd data={rentalPageSchema(stay, 'zh-Hant', text.title)} />
     <JsonLd data={{ ...staySchema(stay), '@id': `${absoluteUrl(zhStayPath(slug))}#rental`, name: text.name, description: text.description, url: absoluteUrl(zhStayPath(slug)) }} />
     <JsonLd data={faqSchema(text.faqs)} />

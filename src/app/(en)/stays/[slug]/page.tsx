@@ -15,6 +15,8 @@ import { ReviewCard } from '@/components/review-card';
 import { airbnbUrl, factsCheckedOn, getHeroPhoto, getStay, stays } from '@/data/stays';
 import { breadcrumbSchema, faqSchema, rentalPageSchema, staySchema, stayPath } from '@/lib/schema';
 import { languageAlternates, zhStayPath } from '@/lib/locales';
+import { getHouseIdentity } from '@/data/house-identities';
+import { HouseColorMark } from '@/components/house-color-mark';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,7 +62,7 @@ export default async function StayPage({ params }: Props) {
         ])}
       />
 
-      <div className="stay-page editorial-shell pb-28 lg:pb-24">
+      <div className="house-theme stay-page editorial-shell pb-28 lg:pb-24" data-house={getHouseIdentity(stay.slug)?.key}>
         <nav aria-label="Breadcrumb" className="text-sm text-stone">
           <Link href="/#homes" className="hover:text-ember">
             Homes
@@ -245,6 +247,7 @@ export default async function StayPage({ params }: Props) {
                     />
                   </div>
                   <p className="mt-3 font-display text-2xl group-hover:text-ember">{other.name}</p>
+                  <HouseColorMark slug={other.slug} />
                   <p className="text-stone">{other.tagline}</p>
                 </Link>
               ))}
@@ -253,7 +256,7 @@ export default async function StayPage({ params }: Props) {
         )}
       </div>
 
-      <div className="stay-mobile-bar">
+      <div className="house-theme stay-mobile-bar" data-house={getHouseIdentity(stay.slug)?.key}>
         <p className="min-w-0 truncate text-sm font-medium">{stay.name}</p>
         <a href="#book" className="button-primary shrink-0">
           Check dates on Airbnb

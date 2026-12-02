@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { stays } from '@/data/stays';
 import { stayPath } from '@/lib/schema';
+import { HouseColorMark } from '@/components/house-color-mark';
 
 const rows = [
   { label: 'Best for', value: (stay: (typeof stays)[number]) => stay.bestFor },
@@ -29,6 +30,7 @@ export function CompareTable() {
                 {stay.name}
               </Link>
             </h3>
+            <HouseColorMark slug={stay.slug} />
             <dl className="mt-3 divide-y divide-line text-sm">
               {rows.map((row) => (
                 <div key={row.label} className="py-3 last:pb-0">
@@ -52,6 +54,7 @@ export function CompareTable() {
                 <Link href={stayPath(stay)} className="font-display text-xl font-normal hover:text-ember">
                   {stay.name}
                 </Link>
+                <div className="mt-2"><HouseColorMark slug={stay.slug} /></div>
               </th>
             ))}
           </tr>

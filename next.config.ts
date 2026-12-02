@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    // The editorial home hero needs gentler compression; gallery images keep 75.
+    qualities: [75, 90],
   },
 };
 

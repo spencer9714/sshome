@@ -75,7 +75,7 @@ const familyRating = {
 export const stays: Stay[] = [
   {
     slug: 'desert-retreat-pool-hot-tub-visalia',
-    heroPhoto: '/stays/desert-retreat/pool-baja-shelf.jpg',
+    heroPhoto: '/stays/desert-retreat/pool-baja-shelf-hq.jpg',
     name: 'The Sage House',
     airbnbId: trackingConfig.listings.desert.id,
     airbnbTitle: 'The Sage House | Pool, hot tub, firepit, BBQ, EV',
@@ -177,11 +177,11 @@ export const stays: Stay[] = [
     ],
     photos: [
       desert('pool-1', 'Private pool glowing at sunset behind the two-story home at The Sage House in Visalia', 'Pool'),
-      desert('living-room-1', 'Living room with a green velvet sofa, gallery wall and 98-inch TV', 'Living room'),
+      desert('living-room-1-hq', 'Living room with a green velvet sofa, gallery wall and 98-inch TV', 'Living room'),
       desert('pool-4', 'In-water loungers on the shallow Baja shelf of the private pool', 'Pool'),
       desert('backyard-3', 'Fire pit circled by Adirondack chairs in the desert-landscaped backyard', 'Backyard & patio'),
       desert('kitchen-1', 'Fully equipped kitchen at The Sage House', 'Kitchen'),
-      desert('pool-baja-shelf', 'Daylight view of the private pool, in-water loungers and the two-story home at The Sage House in Visalia', 'Pool'),
+      desert('pool-baja-shelf-hq', 'Daylight view of the private pool, in-water loungers and the two-story home at The Sage House in Visalia', 'Pool'),
       desert('pool-3', 'Private pool and backyard at The Sage House', 'Pool'),
       desert('pool-5', 'Private pool and patio at The Sage House', 'Pool'),
       desert('hot-tub-1', 'Private hot tub in the backyard', 'Hot tub'),
@@ -195,7 +195,7 @@ export const stays: Stay[] = [
       desert('backyard-night', 'Landscape lighting along the backyard at night', 'Backyard & patio'),
       desert('living-room-2', 'Living room seating at The Sage House', 'Living room'),
       desert('nex-playground', 'Nex Playground with interactive, motion-controlled games', 'Living room'),
-      desert('living-room-3', 'Green velvet sofa and coffee table beneath a framed gallery wall', 'Living room'),
+      desert('living-room-3-hq', 'Green velvet sofa and coffee table beneath a framed gallery wall', 'Living room'),
       desert('kitchen-fire-pit-view', 'Kitchen window overlooking the backyard fire pit', 'Kitchen'),
       desert('kitchen-2', 'Kitchen with wood cabinets, stainless appliances and a bar-height island', 'Kitchen'),
       desert('kitchen-3', 'Kitchen with glass-front cabinets, dishes and open drawers', 'Kitchen'),

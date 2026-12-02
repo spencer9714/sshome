@@ -3,13 +3,9 @@
   input, select { min-height: 46px; }
   select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23345448' stroke-width='1.4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem !important; }
 }
-@keyframes hero-drift {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.06) translate3d(-.5%, -.25%, 0); }
-}
-@keyframes hero-drift-mobile {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.04) translate3d(-.3%, -.15%, 0); }
+@keyframes hero-scene-travel {
+  from { transform: translate3d(var(--scene-from-x, 0%), var(--scene-from-y, 0%), 0) scale(var(--scene-from-scale, 1)); }
+  to { transform: translate3d(var(--scene-to-x, 0%), var(--scene-to-y, 0%), 0) scale(var(--scene-to-scale, 1)); }
 }
 @layer components {
   .mobile-menu > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: center; min-height: 44px; width: 26px; }
@@ -56,8 +52,16 @@
   body:has(.home-hero) .mobile-menu nav :focus-visible { outline-color: var(--color-ink); }
   .home-hero { position: relative; isolation: isolate; display: flex; align-items: end; height: 100svh; min-height: 700px; max-height: 1100px; color: white; background: #303b2c; }
   .hero-image-frame, .hero-shade { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-  .hero-photo { object-fit: cover; object-position: 50% 55%; transform-origin: 55% 50%; animation: hero-drift 22s ease-in-out infinite alternate; will-change: transform; }
-  .home-hero:has(.hero-motion-toggle:checked) .hero-photo { animation-play-state: paused; }
+  .hero-scene { position: absolute; inset: 0; opacity: 0; z-index: 0; transition: opacity 1.8s ease; }
+  .hero-scene.is-active { opacity: 1; z-index: 2; }
+  .hero-scene.is-outgoing { opacity: 1; z-index: 1; }
+  .hero-scene[data-motion="push"] { --scene-to-x: -.4%; --scene-to-y: -.2%; --scene-to-scale: 1.055; }
+  .hero-scene[data-motion="right"] { --scene-from-scale: 1.105; --scene-to-scale: 1.105; --scene-from-x: -2.5%; --scene-to-x: 2.5%; }
+  .hero-scene[data-motion="left"] { --scene-from-scale: 1.13; --scene-to-scale: 1.13; --scene-from-x: 2.6%; --scene-to-x: -2.6%; }
+  .hero-scene[data-motion="rise"] { --scene-from-scale: 1.09; --scene-to-scale: 1.09; --scene-from-x: .3%; --scene-to-x: -.5%; --scene-from-y: 1.8%; --scene-to-y: -1.8%; }
+  .hero-photo { object-fit: cover; object-position: var(--scene-position); transform-origin: var(--scene-origin); }
+  .hero-scene[data-animating="true"] .hero-photo { animation: hero-scene-travel 14s linear both; will-change: transform; }
+  .home-hero[data-playing="false"] .hero-photo, .home-hero:has(.hero-motion-toggle:checked) .hero-photo { animation-play-state: paused; }
   .hero-shade { background: linear-gradient(90deg, #101a1580, transparent 70%), linear-gradient(180deg, #101a15a6 0%, transparent 28%), linear-gradient(0deg, #0f1a16c9 0%, #0f1a1638 45%, transparent 70%); }
   .hero-copy { width: 100%; padding: 180px clamp(32px, 6vw, 100px) 130px; }
   .hero-copy .eyebrow { font-size: 11px; letter-spacing: .2em; }
@@ -69,6 +73,11 @@
   .hero-reserve > span { font-size: 18px; line-height: 1; }
   .hero-footer { position: absolute; bottom: 0; inset-inline: clamp(32px, 6vw, 100px); display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 23px; border-top: 1px solid #ffffff45; font-size: 11px; letter-spacing: .06em; }
   .hero-footer-actions { display: flex; align-items: center; gap: 25px; }
+  .hero-scene-controls { display: flex; align-items: center; gap: 6px; }
+  .hero-scene-step { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 50%; color: inherit; cursor: pointer; transition: background .2s, border-color .2s; }
+  .hero-scene-step:hover { background: #ffffff18; border-color: #ffffff70; }
+  .hero-scene-step:disabled { opacity: .4; cursor: wait; }
+  .hero-scene-count { min-width: 42px; text-align: center; font-size: 11px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
   .hero-motion-control { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; cursor: pointer; border: 1px solid #ffffff70; border-radius: 50%; transition: background .2s; }
   .hero-motion-control:hover { background: #ffffff18; }
   .hero-motion-control:has(input:focus-visible) { outline: 2px solid white; outline-offset: 4px; }
@@ -228,11 +237,15 @@
   .hero-heading { font-size: clamp(62px, 15.5vw, 86px); line-height: .98; margin-top: 20px; }
   .hero-copy .eyebrow { font-size: 10px; letter-spacing: .13em; }
   .hero-description { max-width: 280px; font-size: 13px; margin-top: 23px; }
-  .hero-photo { object-position: 25% 50%; animation-name: hero-drift-mobile; }
+  .hero-photo { object-position: var(--scene-mobile-position); }
+  .hero-scene[data-motion="push"] { --scene-to-x: -.2%; --scene-to-scale: 1.035; }
+  .hero-scene[data-motion="right"] { --scene-from-scale: 1.07; --scene-to-scale: 1.07; --scene-from-x: -1.7%; --scene-to-x: 1.7%; }
+  .hero-scene[data-motion="left"] { --scene-from-scale: 1.08; --scene-to-scale: 1.08; --scene-from-x: 1.8%; --scene-to-x: -1.8%; }
+  .hero-scene[data-motion="rise"] { --scene-from-scale: 1.06; --scene-to-scale: 1.06; --scene-from-x: 0%; --scene-to-x: 0%; --scene-from-y: 1.2%; --scene-to-y: -1.2%; }
   .hero-shade { background: linear-gradient(90deg, #101a1580, transparent 70%), linear-gradient(180deg, #101a158c, transparent 25%), linear-gradient(0deg, #101a15e0, #101a153d 50%, transparent 72%); }
   .hero-footer { inset-inline: 24px; gap: 15px; padding-block: 22px; font-size: 10px; letter-spacing: .02em; }
-  .hero-footer-actions { gap: 16px; }
-  .hero-scroll { gap: 12px; }
+  .hero-footer-actions { gap: 0; }
+  .hero-scroll { display: none; }
   .hero-reserve { margin-top: 24px; }
   .collection-heading { display: block; }
   .collection-heading > .text-link { margin-top: 20px; }
@@ -282,6 +295,7 @@
   .hero-footer { inset-inline: 20px; gap: 10px; }
   .hero-scroll { gap: 7px; }
   .hero-scroll-label { display: none; }
+  .hero-scene-count { display: none; }
   .stay-mobile-bar { padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {

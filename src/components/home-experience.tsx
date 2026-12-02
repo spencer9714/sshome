@@ -12,6 +12,7 @@ import { collectionSchema, faqSchema, stayPath } from '@/lib/schema';
 import { parkFacts } from '@/lib/site';
 import { getHouseIdentity } from '@/data/house-identities';
 import { HouseColorMark } from '@/components/house-color-mark';
+import { CinematicHero } from '@/components/cinematic-hero';
 
 export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant' }) {
   const zh = language === 'zh-Hant';
@@ -35,31 +36,14 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
   return <>
     <JsonLd data={collectionSchema(language)} />
     <JsonLd data={faqSchema(faqs)} />
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="hero-image-frame">
-        {/* Account for the full landscape image behind a tall crop, especially on phones. */}
-        {/* Keep this wide living-room view distinct from the front-on Sage cover. */}
-        <Image src="/stays/desert-retreat/living-room-1-hq.jpg" alt={zh ? 'Sage House 的綠色絨布沙發、木質休閒椅與灑入客廳的自然光' : 'Green velvet, warm wood, and natural light in the living room at The Sage House'} fill priority quality={90} sizes="(max-width: 767px) max(100vw, clamp(930px, 150svh, 1470px)), max(100vw, clamp(1050px, 150svh, 1650px))" className="hero-photo" />
-      </div>
-      <div className="hero-shade" aria-hidden="true" />
+    <CinematicHero language={language}>
       <div className="hero-copy">
         <p className="eyebrow">{zh ? '加州 VISALIA・整棟度假住宿' : 'Private homes · Visalia, California'}</p>
         <h1 id="home-title" className="hero-heading">{zh ? <>留一點時間，<br />給喜歡的生活。</> : <>A place to<br /><em>slow down.</em></>}</h1>
         <p className="hero-description">{zh ? '為 Sequoia 與 Kings Canyon 而來，為相聚的時光停留。' : 'Come for Sequoia & Kings Canyon. Stay for a little more.'}</p>
         <Link href="#homes" className="hero-reserve">{zh ? '探索三間住宿' : 'Find your stay'}<span aria-hidden="true">↗</span></Link>
       </div>
-      <div className="hero-footer">
-        <Link href={homePath(stays[0])} className="hero-house-link"><span className="hero-location-dot" aria-hidden="true" />The Sage House<span aria-hidden="true">↗</span></Link>
-        <div className="hero-footer-actions">
-          <Link href="#homes" className="hero-scroll" aria-label={zh ? '往下探索住宿' : 'Discover the collection'}><span className="hero-scroll-label">{zh ? '往下探索' : 'Discover the collection'}</span><span aria-hidden="true">↓</span></Link>
-          <label className="hero-motion-control">
-            <input type="checkbox" className="sr-only hero-motion-toggle" aria-label={zh ? '暫停背景照片動態' : 'Pause background photo motion'} />
-            <svg className="hero-pause-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4.5 2.5v9m5-9v9" stroke="currentColor" strokeWidth="1.5" /></svg>
-            <svg className="hero-play-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="m5 2.5 6 4.5-6 4.5v-9Z" fill="currentColor" /></svg>
-          </label>
-        </div>
-      </div>
-    </section>
+    </CinematicHero>
 
     <section id="homes" className="editorial-shell section-space">
       <div className="collection-heading">

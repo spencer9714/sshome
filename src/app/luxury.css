@@ -123,10 +123,9 @@
   .collection-note { margin-top: 28px; font-size: 12px; line-height: 1.8; color: var(--color-stone); }
   .together-section { background: var(--color-dusk); color: var(--color-bone); }
   .together-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(48px, 7vw, 112px); align-items: center; }
-  .together-pictures { display: grid; grid-template-columns: .82fr 1.18fr; gap: 18px; align-items: center; }
+  .together-pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
   .together-picture { min-width: 0; }
   .together-image-frame { position: relative; aspect-ratio: 3/4; overflow: hidden; }
-  .together-picture-landscape .together-image-frame { aspect-ratio: 16/9; }
   .together-picture img { object-fit: cover; }
   .together-photo-caption { padding-top: 12px; color: #faf9f6c9; font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: .025em; }
   .together-copy > p:not(.eyebrow) { margin-top: 25px; color: #faf9f6c9; line-height: 1.85; }
@@ -259,7 +258,6 @@
   .together-grid { grid-template-columns: 1fr; gap: 58px; }
   .together-pictures { grid-template-columns: 1fr; gap: 28px; }
   .together-image-frame { aspect-ratio: 3/2; }
-  .together-picture-landscape .together-image-frame { aspect-ratio: 16/9; }
   .together-stats { gap: 12px; }
   .together-stats dd { font-size: 42px; }
   .experience-section { grid-template-columns: 1fr; gap: 38px; }

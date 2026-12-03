@@ -51,7 +51,7 @@ export function PhotoTour({ photos: sourcePhotos, language = 'en' }: { photos: P
             event.preventDefault();
             showSpace(index);
           }} className="group w-24 shrink-0 rounded-lg focus-visible:outline-offset-4 md:w-40">
-            <div className={`relative aspect-[4/3] overflow-hidden rounded-lg ${index === activeSpace ? 'ring-2 ring-ember ring-offset-2 ring-offset-bone' : ''}`}><Image src={cover.src} alt="" fill sizes="(min-width: 768px) 160px, 96px" className="object-cover transition-transform hover:scale-105" style={{ objectPosition: cover.objectPosition }} /></div>
+            <div className={`relative aspect-[4/3] overflow-hidden rounded-lg ${index === activeSpace ? 'ring-2 ring-ember ring-offset-2 ring-offset-bone' : ''}`}><Image src={cover.src} alt="" fill sizes="(min-width: 768px) 160px, 96px" className="object-cover transition-transform hover:scale-105" /></div>
             <span className={`mt-2 block text-sm ${index === activeSpace ? 'font-semibold text-ember' : 'font-medium'}`}>{label(space)}</span>
             <span className="text-xs text-stone">{(() => { const count = photos.filter((photo) => photo.space === space).length; return zh ? `${count} 張照片` : `${count} ${count === 1 ? 'photo' : 'photos'}`; })()}</span>
           </a>;
@@ -64,7 +64,7 @@ export function PhotoTour({ photos: sourcePhotos, language = 'en' }: { photos: P
           <div className="mt-4 grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-3">
             {photos.filter((photo) => photo.space === space).map((photo, roomIndex) => <figure key={photo.src} className={roomIndex === 0 ? 'col-span-2 md:col-span-1' : ''}>
               <button type="button" onClick={() => setSelected(photos.indexOf(photo))} aria-label={zh ? `放大${label(space)}照片 ${roomIndex + 1}` : `Enlarge: ${photo.alt}`} className="group relative block aspect-[3/2] w-full cursor-zoom-in overflow-hidden rounded-lg">
-                <Image src={photo.src} alt={photo.alt} fill quality={photo.width ? 90 : 75} sizes={roomIndex === 0 ? '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, 50vw'} className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" style={{ objectPosition: photo.objectPosition }} />
+                <Image src={photo.src} alt={photo.alt} fill quality={photo.width ? 90 : 75} sizes={roomIndex === 0 ? '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, 50vw'} className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               </button>
             </figure>)}
           </div>

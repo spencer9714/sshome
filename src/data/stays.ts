@@ -1,7 +1,7 @@
 import trackingConfig from './tracking-config.json';
 import sagePhotoSizes from './sage-photo-sizes.json';
 
-export type Photo = { src: string; alt: string; space: string; width?: number; height?: number };
+export type Photo = { src: string; alt: string; space: string; width?: number; height?: number; objectPosition?: string };
 
 export type Faq = { question: string; answer: string };
 
@@ -492,7 +492,7 @@ export const stays: Stay[] = [
     photos: [
       family('living-room-1', 'Sunlit living room with a tan leather sectional at The Amber House in Visalia', 'Living room'),
       family('backyard-1', 'Backyard at dusk with string lights, umbrella table and BBQ grill', 'Backyard & patio'),
-      family('pool-table', 'Pool table in the game room', 'Game room'),
+      { ...family('pool-table-2-hq', 'Pool table and billiard balls in the garage game room', 'Game room'), width: 2700, height: 3600, objectPosition: '50% 80%' },
       family('primary-bedroom-1', 'Primary bedroom with a king bed and soft morning light', 'Bedroom 1'),
       family('kitchen-1', 'Kitchen with an island and breakfast bar', 'Kitchen'),
       family('backyard-2', 'Backyard oasis with seating and ambient lighting', 'Backyard & patio'),
@@ -508,9 +508,6 @@ export const stays: Stay[] = [
       family('living-room-3', 'Tan leather sectional beneath a large framed print', 'Living room'),
       family('living-room-4', 'Leather sectional and coffee table facing the wall-mounted TV', 'Living room'),
       family('living-room-5', 'Styled coffee table in front of the leather sectional', 'Living room'),
-      family('game-room-1', 'Game room at The Amber House', 'Game room'),
-      family('pool-table-2', 'Pool table with bar-height seating and a neon sign in the game room', 'Game room'),
-      family('neon-sign', 'Neon sign reading Come in, we are open, in the game room', 'Game room'),
       family('loft-1', 'Second-floor loft with soft, neutral tones', 'Loft'),
       family('loft-games', 'Loft with board games, puzzles, Nintendo Switch games and a Smart TV', 'Loft'),
       family('loft-2', 'Loft with a sleeper sofa, nearby windows and paper lantern light', 'Loft'),

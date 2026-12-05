@@ -2,7 +2,24 @@
 export const setupFacebookUrl = 'https://www.facebook.com/profile.php?id=61561648498681';
 export const setupEmail = 'business@sshomedesigns.com';
 
+export const visaliaProjectPhotos = [
+  { file: 'living-room.jpg', title: 'A warm place to gather', alt: 'Tan sofa and rounded cream chairs around a wood coffee table beneath exposed ceiling beams', description: 'A tan sofa, soft accent chairs and green cushions bring warmth to the living room. Natural wood echoes the exposed beams overhead.' },
+  { file: 'dining-room.jpg', title: 'A table that brings it together', alt: 'Wood dining table and chairs with pale upholstery against blue-green walls and white paneling', description: 'A wood table anchors the dining room, with pale upholstery, muted blue-green walls and a delicate brass light fixture balancing texture and color.' },
+  { file: 'kitchen.jpg', title: 'Connected to everyday life', alt: 'White kitchen cabinetry surrounding a gray island with wood bar stools', description: 'Wood bar stools connect the gray island to the warmer tones used throughout the shared spaces.' },
+  { file: 'family-room.jpg', title: 'A softer second living space', alt: 'Light sectional sofa with blue cushions, wood coffee table and an abstract painting beneath a paper pendant', description: 'A pale sectional, blue accents and a round paper pendant give the second living area a relaxed character of its own.' },
+  { file: 'loft.jpg', title: 'A different pace upstairs', alt: 'Loft lounge with a low wood table, round floor cushions and an armchair beneath exposed beams', description: 'Low seating, a sculptural wood table and soft floor cushions create an informal gathering space beneath the pitched ceiling.' },
+  { file: 'bedroom-warm.jpg', title: 'A little warmth, a little contrast', alt: 'Bedroom with a wood bed, white bedding, mustard throw and warm brown accent chair', description: 'Crisp white bedding sets off the wood bed frame, while a mustard throw and a warm accent chair add depth.' },
+  { file: 'bedroom-green.jpg', title: 'Restful, with a touch of green', alt: 'Bedroom with white bedding, a green throw and wood bedside tables', description: 'Green textiles soften a neutral bedroom palette, with coordinated bedside lighting and wood furniture completing the arrangement.' },
+  { file: 'twin-bedroom.jpg', title: 'A playful finishing touch', alt: 'Two white twin beds with blue throws against a wall patterned with small rainbows', description: 'Matching twin beds and blue textiles keep the room cohesive, while a subtle rainbow pattern adds a playful note.' },
+];
+
 export const setupProjects = [
+  {
+    name: 'Visalia · Five-Bedroom Home',
+    detail: 'A client project. Natural wood, layered neutrals and spaces to gather.',
+    image: '/projects/visalia-five-bedroom/living-room.jpg',
+    href: '/airbnb-setup/projects/visalia-five-bedroom',
+  },
   {
     name: 'Bay Area · Three-Bedroom Home',
     detail: 'A client project. Warm wood, soft textures and considered details.',

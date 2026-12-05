@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/privacy', '/zh-tw/privacy'],
   ];
   return [
+    { url: absoluteUrl('/airbnb-setup/projects/visalia-five-bedroom'), lastModified: pageUpdates['/airbnb-setup/projects/visalia-five-bedroom'] },
     { url: absoluteUrl('/airbnb-setup/projects/bay-area-three-bedroom'), lastModified: pageUpdates['/airbnb-setup/projects/bay-area-three-bedroom'] },
     { url: absoluteUrl('/airbnb-setup'), lastModified: pageUpdates['/airbnb-setup'] },
     ...pairs.flatMap(([en, zh]) => [en, zh].map((path) => ({

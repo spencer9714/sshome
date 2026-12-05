@@ -7,9 +7,11 @@ export function MobileNavigation({ language }: { language: 'en' | 'zh-Hant' }) {
   const zh = language === 'zh-Hant';
   const menu = useRef<HTMLDetailsElement>(null);
   const links = zh ? [
+    ['/airbnb-setup', 'Airbnb 佈置與安裝服務'],
     ['/zh-tw#homes', '探索三間住宿'], ['/zh-tw#together', '相鄰兩棟・最多 28 人'],
     ['/zh-tw/sequoia-guide', '國家公園自駕指南'], ['/zh-tw/about', '關於與聯絡'],
   ] : [
+    ['/airbnb-setup', 'Airbnb Setup & Staging'],
     ['/#homes', 'Explore the homes'], ['/#together', 'Stay together, next door'],
     ['/sequoia-kings-canyon-guide', 'Sequoia & Kings Canyon'], ['/about', 'About & contact'],
   ];

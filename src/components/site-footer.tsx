@@ -7,6 +7,7 @@ export function SiteFooter({ language = 'en' }: { language?: 'en' | 'zh-Hant' })
   const zh = language === 'zh-Hant';
   const root = zh ? '/zh-tw' : '/';
   const guides = zh ? [
+    ['/airbnb-setup', 'Airbnb 佈置與安裝服務'],
     ['/zh-tw/sequoia-guide', '國家公園自駕指南'],
     ['/zh-tw/sequoia-group-lodging', '一起旅行，住在隔壁'],
     ['/zh-tw/sequoia-winter-guide', '冬季旅行指南'],

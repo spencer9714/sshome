@@ -23,6 +23,7 @@ export function SiteHeader({ language = 'en' }: { language?: 'en' | 'zh-Hant' })
         <nav aria-label={zh ? '住宿導覽' : 'The collection'} className="header-nav header-left">
           <MobileNavigation language={language} />
           {navigation.slice(0, 2).map(link => <Link key={link.href} href={link.href} className="hidden lg:block">{link.label}</Link>)}
+          <Link href="/airbnb-setup" className="hidden lg:block">{zh ? 'Airbnb 佈置服務' : 'Airbnb Setup'}</Link>
         </nav>
         <Link href={zh ? '/zh-tw' : '/'} className="wordmark" aria-label={zh ? 'SSHOME 首頁' : 'SSHOME home'}>
           SSHOME<span className="brand-subtitle">{zh ? '加州・VISALIA' : 'Private stays · California'}</span>

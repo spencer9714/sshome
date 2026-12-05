@@ -109,9 +109,9 @@
   .house-theme[data-house="sage"] { --house-color: #8e9e80; --house-accent: #4c6150; --house-hover: #3b4e3f; --house-wash: #edf1e9; --color-ember: #4c6150; --color-ember-dark: #3b4e3f; }
   .house-theme[data-house="sand"] { --house-color: #cdbb9a; --house-accent: #6f5b42; --house-hover: #57452f; --house-wash: #f3eee5; --color-ember: #6f5b42; --color-ember-dark: #57452f; }
   .house-theme[data-house="amber"] { --house-color: #be8148; --house-accent: #87512e; --house-hover: #6a3b20; --house-wash: #f5ece3; --color-ember: #87512e; --color-ember-dark: #6a3b20; }
-  .house-color-mark { display: inline-flex; align-items: center; gap: 10px; color: var(--house-accent); font-size: 12px; font-weight: 500; line-height: 1.7; letter-spacing: .065em; }
-  .house-color-swatch { display: inline-block; width: 15px; height: 15px; flex-shrink: 0; background: var(--house-color); border: 1px solid #23373012; }
-  .residence-card > .house-color-mark { margin-top: 10px; }
+  .house-color-mark { display: inline-block; margin-inline-end: .38em; vertical-align: .08em; line-height: 0; }
+  .house-color-swatch { display: inline-block; width: .32em; height: .32em; min-width: 9px; min-height: 9px; background: var(--house-color); border: 1px solid #23373012; }
+
   .residence-card .residence-category { background: var(--house-wash); border-left: 3px solid var(--house-color); }
   .house-theme .button-primary { background: var(--house-accent, var(--color-ink)); border-color: var(--house-accent, var(--color-ink)); }
   .house-theme .button-primary:hover { background: var(--house-hover, var(--color-ember-dark)); border-color: var(--house-hover, var(--color-ember-dark)); }
@@ -180,8 +180,8 @@
   .stay-heading-description { max-width: 290px; color: var(--color-stone); font-size: 15px; line-height: 1.85; }
   .stay-presentation { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photos" "story"; gap: 38px; margin-top: 38px; }
   .stay-presentation > .stay-heading { grid-area: heading; display: block; margin: 0; text-align: center; padding-block: 12px 8px; }
-  .stay-presentation > .stay-heading-description { grid-area: story; width: 100%; max-width: 1040px; margin: 10px auto; display: grid; grid-template-columns: 1fr 1.5fr; grid-template-areas: "mark copy" "mood copy"; column-gap: 72px; align-items: start; }
-  .stay-heading-description > .house-color-mark { grid-area: mark; }
+  .stay-presentation > .stay-heading-description { grid-area: story; width: 100%; max-width: 1040px; margin: 10px auto; display: grid; grid-template-columns: 1fr 1.5fr; grid-template-areas: "mood copy"; column-gap: 72px; align-items: start; }
+
   .stay-heading-description > .house-story-title { grid-area: mood; }
   .stay-heading-description > .house-story-copy { grid-area: copy; margin-top: 0; font-size: 15px; }
   .stay-presentation > .stay-hero-grid { grid-area: photos; }

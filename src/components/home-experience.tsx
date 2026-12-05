@@ -58,8 +58,7 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
             </Link>
           </div>
           <div className="residence-copy">
-            <HouseColorMark slug={stay.slug} language={language} />
-            <h3 className="residence-title"><Link href={homePath(stay)}>{stay.name}</Link></h3>
+            <h3 className="residence-title"><Link href={homePath(stay)}><HouseColorMark slug={stay.slug} />{stay.name}</Link></h3>
             <p className="residence-kicker">{character[index]}</p>
             <p className="residence-facts">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests`}</p>
             <div className="residence-actions">
@@ -117,7 +116,7 @@ export function HomeExperience({ language = 'en' }: { language?: 'en' | 'zh-Hant
     </section>
 
     <section id="compare" className="editorial-shell comparison-section">
-      <details><summary><h2>{zh ? '找到適合大家的住宿。' : 'The right home for your people.'}</h2><span className="text-2xl" aria-hidden="true">+</span></summary><div className="comparison-content"><p className="mb-7 max-w-2xl leading-relaxed text-stone">{zh ? '仔細看看床位、設施與停車安排。每棟最多 14 人，包含加床；兩棟相鄰的是 Sage 與 Sand。' : 'A closer look at the beds, amenities, and practical details. Each home sleeps up to 14, including extra sleeping spaces. Sage and Sand are next door to each other.'}</p>{zh ? <div className="grid gap-6 md:grid-cols-3">{stays.map((stay) => <article key={stay.slug} className="border border-line p-6"><h3 className="text-3xl">{stay.name}</h3><div className="mt-2"><HouseColorMark slug={stay.slug} language={language} /></div><dl className="mt-5 divide-y divide-line text-sm">{([['戶外', 'outdoor'], ['室內', 'indoor'], ['工作區', 'work'], ['停車', 'parking']] as const).map(([label, key]) => <div key={key} className="py-3"><dt className="font-medium">{label}</dt><dd className="mt-2 leading-relaxed text-stone">{staysZh[stay.slug].compare[key]}</dd></div>)}</dl><Link href={homePath(stay)} className="text-link">查看完整床位與設施</Link></article>)}</div> : <CompareTable />}</div></details>
+      <details><summary><h2>{zh ? '找到適合大家的住宿。' : 'The right home for your people.'}</h2><span className="text-2xl" aria-hidden="true">+</span></summary><div className="comparison-content"><p className="mb-7 max-w-2xl leading-relaxed text-stone">{zh ? '仔細看看床位、設施與停車安排。每棟最多 14 人，包含加床；兩棟相鄰的是 Sage 與 Sand。' : 'A closer look at the beds, amenities, and practical details. Each home sleeps up to 14, including extra sleeping spaces. Sage and Sand are next door to each other.'}</p>{zh ? <div className="grid gap-6 md:grid-cols-3">{stays.map((stay) => <article key={stay.slug} className="border border-line p-6"><h3 className="text-3xl"><HouseColorMark slug={stay.slug} />{stay.name}</h3><dl className="mt-5 divide-y divide-line text-sm">{([['戶外', 'outdoor'], ['室內', 'indoor'], ['工作區', 'work'], ['停車', 'parking']] as const).map(([label, key]) => <div key={key} className="py-3"><dt className="font-medium">{label}</dt><dd className="mt-2 leading-relaxed text-stone">{staysZh[stay.slug].compare[key]}</dd></div>)}</dl><Link href={homePath(stay)} className="text-link">查看完整床位與設施</Link></article>)}</div> : <CompareTable />}</div></details>
     </section>
 
     <section id="faq" className="editorial-shell section-space faq-section"><p className="eyebrow">{zh ? '出發之前' : 'Before you arrive'}</p><h2 className="display-title">{zh ? '你可能想知道。' : 'A few things you might be wondering.'}</h2><div><FaqList faqs={faqs} /></div></section>

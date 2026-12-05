@@ -232,8 +232,7 @@ export default async function StayPage({ params }: Props) {
                       className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <p className="mt-3 font-display text-2xl group-hover:text-ember">{other.name}</p>
-                  <HouseColorMark slug={other.slug} />
+                  <p className="mt-3 font-display text-2xl group-hover:text-ember"><HouseColorMark slug={other.slug} />{other.name}</p>
                   <p className="text-stone">{other.tagline}</p>
                 </Link>
               ))}

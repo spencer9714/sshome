@@ -20,10 +20,9 @@ export function StayHero({ stay, language = 'en' }: { stay: Stay; language?: 'en
     : stay.tagline;
   return <div className="stay-presentation">
     <div className="stay-heading">
-      <div><p className="eyebrow">{zh ? '加州 VISALIA・整棟度假住宿' : 'Visalia, California · Entire private home'}</p><h1>{stay.name}</h1><p className="mt-4 text-sm text-stone">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人（含加床）` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests, including extra beds`}</p></div>
+      <div><p className="eyebrow">{zh ? '加州 VISALIA・整棟度假住宿' : 'Visalia, California · Entire private home'}</p><h1><HouseColorMark slug={stay.slug} />{stay.name}</h1><p className="mt-4 text-sm text-stone">{zh ? `${stay.bedrooms} 間臥室・${stay.baths} 間衛浴・最多 ${stay.guests} 人（含加床）` : `${stay.bedrooms} bedrooms · ${stay.baths} baths · Up to ${stay.guests} guests, including extra beds`}</p></div>
     </div>
     <div className="stay-heading-description">{identity ? <>
-        <HouseColorMark slug={stay.slug} language={language} />
         <p className="house-story-title">{identity.mood[language]}</p>
         <p className="house-story-copy">{identity.story[language]}</p>
       </> : <p>{description}</p>}</div>

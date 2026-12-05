@@ -27,10 +27,9 @@ export function CompareTable() {
           <div key={stay.slug} className="rounded-lg border border-line bg-white p-5">
             <h3 className="text-2xl">
               <Link href={stayPath(stay)} className="hover:text-ember">
-                {stay.name}
+                <HouseColorMark slug={stay.slug} />{stay.name}
               </Link>
             </h3>
-            <HouseColorMark slug={stay.slug} />
             <dl className="mt-3 divide-y divide-line text-sm">
               {rows.map((row) => (
                 <div key={row.label} className="py-3 last:pb-0">
@@ -52,9 +51,8 @@ export function CompareTable() {
             {stays.map((stay) => (
               <th key={stay.slug} scope="col" className="p-4 align-top">
                 <Link href={stayPath(stay)} className="font-display text-xl font-normal hover:text-ember">
-                  {stay.name}
+                  <HouseColorMark slug={stay.slug} />{stay.name}
                 </Link>
-                <div className="mt-2"><HouseColorMark slug={stay.slug} /></div>
               </th>
             ))}
           </tr>

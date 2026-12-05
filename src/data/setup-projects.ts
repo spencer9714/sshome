@@ -17,13 +17,13 @@ export const setupProjects = [
   {
     name: 'The Sand House',
     detail: 'Natural materials. Easy living.',
-    image: '/stays/sand-house/bedroom-woven-1-hq.jpg',
+    image: '/stays/sand-house/living-room-2-hq.jpg',
     href: '/stays/sand-house-pool-putting-green-visalia',
   },
   {
     name: 'The Amber House',
     detail: 'Shared meals. Playful moments.',
-    image: '/stays/luxury-family-home/dining.jpg',
+    image: '/stays/luxury-family-home/living-room-4-hq.jpg',
     href: '/stays/luxury-family-home-hot-tub-game-room-visalia',
   },
 ];

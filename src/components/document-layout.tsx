@@ -51,7 +51,7 @@ export const baseMetadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export function DocumentLayout({ children, language }: { children: React.ReactNode; language: 'en' | 'zh-Hant' }) {
+export function DocumentLayout({ children, language, standalone = false }: { children: React.ReactNode; language: 'en' | 'zh-Hant'; standalone?: boolean }) {
   return (
     <html lang={language} className={`${editorial.variable} ${instrument.variable}`}>
       <head>
@@ -61,9 +61,9 @@ export function DocumentLayout({ children, language }: { children: React.ReactNo
       <body>
         <Analytics />
         <JsonLd data={organizationSchema()} />
-        <SiteHeader language={language} />
+        {!standalone && <SiteHeader language={language} />}
         <main>{children}</main>
-        <SiteFooter language={language} />
+        {!standalone && <SiteFooter language={language} />}
       </body>
     </html>
   );

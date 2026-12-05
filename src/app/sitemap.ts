@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/privacy', '/zh-tw/privacy'],
   ];
   return [
+    { url: absoluteUrl('/airbnb-setup'), lastModified: pageUpdates['/airbnb-setup'] },
     ...pairs.flatMap(([en, zh]) => [en, zh].map((path) => ({
       url: absoluteUrl(path), lastModified: pageUpdates[path],
       alternates: { languages: Object.fromEntries(Object.entries(languageAlternates(en, zh)).map(([locale, path]) => [locale, absoluteUrl(path)])) },

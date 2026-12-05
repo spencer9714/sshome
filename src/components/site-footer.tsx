@@ -13,6 +13,7 @@ export function SiteFooter({ language = 'en' }: { language?: 'en' | 'zh-Hant' })
     ['/zh-tw/visalia-crew-housing', '工作與工程團隊住宿'],
     ['/zh-tw/about', '關於與聯絡'],
   ] : [
+    ['/airbnb-setup', 'Airbnb setup & staging'],
     ['/sequoia-kings-canyon-guide', 'Sequoia & Kings Canyon'],
     ['/sequoia-group-lodging', 'Stay together, next door'],
     ['/sequoia-winter-guide', 'The winter guide'],

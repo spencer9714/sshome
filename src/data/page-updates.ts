@@ -1,6 +1,7 @@
 // Page edits are separate from the Airbnb facts/review snapshot date.
 // Update a path only when its content or descriptive structured data changes.
 export const pageUpdates: Record<string, string> = {
+  '/airbnb-setup/projects/bay-area-three-bedroom': '2026-12-04',
   '/airbnb-setup': '2026-12-04',
   '/': '2026-12-02',
   '/zh-tw': '2026-12-02',

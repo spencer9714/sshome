@@ -1,5 +1,6 @@
 // Add approved projects here with local photos, a short description and a real destination.
 export const setupFacebookUrl = 'https://www.facebook.com/profile.php?id=61561648498681';
+export const setupEmail = 'business@sshomedesigns.com';
 
 export const setupProjects = [
   {

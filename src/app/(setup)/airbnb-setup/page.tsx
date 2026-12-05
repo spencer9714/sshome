@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ProjectBrief } from './project-brief';
-import { setupFacebookUrl, setupProjects } from '@/data/setup-projects';
+import { setupEmail, setupFacebookUrl, setupProjects } from '@/data/setup-projects';
 import './setup.css';
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ export default function SetupPage() {
         ['Does setup include ongoing management or listing services?', 'This service focuses on the physical space: planning, furnishing, assembly, installation and staging. Photography, listing creation, cleaning and ongoing management require a separately agreed scope.'],
       ].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
 
-      <section id="start" className="setup-start"><div><p className="setup-kicker">LET’S START WITH YOUR SPACE</p><h2>Your next chapter<br /><em>starts at home.</em></h2><p>Prepare a short project brief for your Airbnb setup. Include what you know now; the details can take shape together.</p><p><a className="setup-facebook-contact" href={setupFacebookUrl} target="_blank" rel="noopener noreferrer">Visit SSHOME on Facebook</a></p><p className="setup-contact-note">This planner downloads a brief to your device. It does not send an inquiry or reserve a date.</p></div><ProjectBrief /></section>
+      <section id="start" className="setup-start"><div><p className="setup-kicker">LET’S START WITH YOUR SPACE</p><h2>Your next chapter<br /><em>starts at home.</em></h2><p>Tell us about your Airbnb setup. Use the planner to prepare an email, or contact us directly with your property location, photos and target date.</p><p><a className="setup-facebook-contact" href={`mailto:${setupEmail}`}>{setupEmail}</a></p><p><a className="setup-facebook-contact" href={setupFacebookUrl} target="_blank" rel="noopener noreferrer">Visit SSHOME on Facebook</a></p><p className="setup-contact-note">The planner opens your email app with a project brief. Review and send it there, or download a copy to email later.</p></div><ProjectBrief /></section>
     </div>
     <footer className="setup-footer"><Link href="/airbnb-setup" className="wordmark setup-brand">SSHOME</Link><p>Airbnb setup, installation & staging.<br />San Francisco Bay Area · Visalia</p><nav aria-label="Setup footer"><Link href="/">Explore SSHOME stays</Link><Link href="/privacy">Privacy</Link></nav><p className="setup-disclaimer">SSHOME is an independent business and is not affiliated with Airbnb.</p></footer>
   </div>;
